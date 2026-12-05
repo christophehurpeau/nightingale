@@ -52,10 +52,10 @@
     "nightingale-types": "workspace:*"
   },
   "devDependencies": {
-    "@pob/rollup-esbuild": "11.5.1",
+    "@pob/rollup-esbuild": "11.6.0",
     "@types/node": "24.10.4",
     "@typescript/native": "npm:typescript@7.0.2",
-    "tsrs": "0.25.0-ts7.1.0-beta",
+    "tsrs": "7.1.0-beta.tsrs8",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "engines": {
