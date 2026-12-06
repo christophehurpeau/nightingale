@@ -18,7 +18,8 @@
     "directory": "packages/nightingale-html-formatter"
   },
   "files": [
-    "lib"
+    "lib",
+    "!**/*.test.*"
   ],
   "type": "module",
   "sideEffects": false,
@@ -47,6 +48,5 @@
   },
   "engines": {
     "node": "^22.23.4 || ^24.22.1 || >=26.13.0"
-  },
-  "pob": {}
+  }
 }

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../node_modules/@pob/root/pob.schema.json",
+  "project": {
+    "type": "app"
+  },
+  "app": {
+    "type": "node"
+  },
+  "build": {
+    "bundler": "rollup-esbuild",
+    "entries": [
+      "configure",
+      "cli",
+      "console",
+      "debug",
+      "errors",
+      "jsonConsole",
+      "slack"
+    ],
+    "envs": [
+      {
+        "target": "node",
+        "version": "24",
+        "omitVersionInFileName": true
+      }
+    ],
+    "typescript": true
+  }
+}
