@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [18.3.0](https://github.com/christophehurpeau/nightingale/compare/v18.2.0...v18.3.0) (2026-12-20)
+
+### Features
+
+* **deps:** update sentry-javascript monorepo to v11 ([#1364](https://github.com/christophehurpeau/nightingale/issues/1364))
+* **deps:** update sentry-javascript monorepo to v11.12.0 ([#1393](https://github.com/christophehurpeau/nightingale/issues/1393))
+* **deps:** update sentry-javascript monorepo to v11.21.0 ([#1395](https://github.com/christophehurpeau/nightingale/issues/1395))
+* **deps:** update sentry-javascript monorepo to v11.24.0 ([#1406](https://github.com/christophehurpeau/nightingale/issues/1406))
+* **deps:** update sentry-javascript monorepo to v11.27.0 ([#1413](https://github.com/christophehurpeau/nightingale/issues/1413))
+
+### Bug Fixes
+
+* **deps:** update sentry to 11.11.0 to resolve glob advisory ([#1388](https://github.com/christophehurpeau/nightingale/issues/1388))
+
 ## [18.2.0](https://github.com/christophehurpeau/nightingale/compare/v18.1.0...v18.2.0) (2026-06-12)
 
 ### Features

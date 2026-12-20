@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [18.3.0](https://github.com/christophehurpeau/nightingale/compare/v18.2.0...v18.3.0) (2026-12-20)
+
+### Features
+
+* **deps:** update dependency ansi-styles to v7 ([#1352](https://github.com/christophehurpeau/nightingale/issues/1352))
+
+### Bug Fixes
+
+* add explicit extensions to type-only relative imports ([#1384](https://github.com/christophehurpeau/nightingale/issues/1384))
+
+Version bump for dependency: nightingale-logger
+
+
 ## [18.2.0](https://github.com/christophehurpeau/nightingale/compare/v18.1.0...v18.2.0) (2026-06-12)
 
 ### Features
