@@ -33,11 +33,9 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "clean": "yarn clean:build",
     "lint": "pnpm run lint:oxlint && pnpm run lint:eslint",
     "lint:eslint": "pnpm --dir '../..' exec eslint --quiet 'packages/nightingale-browser-console'",
-    "lint:oxlint": "pnpm --dir '../..' exec oxlint --quiet 'packages/nightingale-browser-console'",
-    "watch": "yarn clean:build && rollup --config rollup.config.mjs --watch"
+    "lint:oxlint": "pnpm --dir '../..' exec oxlint --quiet 'packages/nightingale-browser-console'"
   },
   "dependencies": {
     "nightingale": "workspace:*"

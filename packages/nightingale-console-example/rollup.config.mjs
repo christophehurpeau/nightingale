@@ -9,5 +9,7 @@ const watch = process.env.ROLLUP_WATCH === "true";
 export default createRollupConfig({
   cwd: dirname(fileURLToPath(import.meta.url)),
   outDirectory: "build",
-  plugins: [watch && run({ execArgv: ["--enable-source-maps"] })],
+  // a function, so that each entry gets its own run plugin: shared, the one
+  // instance kills the app when it forks the next entry
+  plugins: () => [watch && run({ execArgv: ["--enable-source-maps"] })],
 });

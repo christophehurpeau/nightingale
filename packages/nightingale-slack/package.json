@@ -38,7 +38,7 @@
   "scripts": {
     "build": "pnpm run clean:build && rollup --config rollup.config.mjs && pnpm run build:definitions",
     "build:definitions": "tsrs -p tsconfig.json",
-    "clean": "yarn clean:build",
+    "clean": "pnpm run clean:build",
     "clean:build": "pob-esbuild-clean-out dist",
     "lint": "pnpm run lint:oxlint && pnpm run lint:eslint",
     "lint:eslint": "pnpm --dir '../..' exec eslint --quiet 'packages/nightingale-slack'",
@@ -46,7 +46,7 @@
     "test": "pnpm run --dir '../..' test -- 'packages/nightingale-slack'",
     "tsc": "tsrs",
     "tsc:go": "tsc",
-    "watch": "yarn clean:build && rollup --config rollup.config.mjs --watch"
+    "watch": "pnpm run clean:build && rollup --config rollup.config.mjs --watch"
   },
   "dependencies": {
     "nightingale": "workspace:*",
