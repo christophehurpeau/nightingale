@@ -24,7 +24,7 @@
   ],
   "type": "module",
   "sideEffects": false,
-  "main": "./dist/index-node22.mjs",
+  "main": "./dist/index-node24.mjs",
   "module": "./dist/index-browser.es.js",
   "browser": "./dist/index-browser.es.js",
   "types": "./dist/definitions/index.d.ts",
@@ -33,7 +33,7 @@
     ".": {
       "types": "./dist/definitions/index.d.ts",
       "node": {
-        "import": "./dist/index-node22.mjs"
+        "import": "./dist/index-node24.mjs"
       },
       "react-native": {
         "import": "./dist/index-react-native.es.js"
@@ -60,7 +60,7 @@
     "nightingale-types": "workspace:*"
   },
   "devDependencies": {
-    "@pob/rollup-esbuild": "12.4.0",
+    "@pob/rollup-esbuild": "13.0.0",
     "@sentry/core": "11.28.0",
     "@typescript/native": "npm:typescript@7.1.2",
     "tsrs": "7.1.0",
@@ -79,6 +79,6 @@
     ]
   },
   "engines": {
-    "node": "^22.23.4 || ^24.22.1 || >=26.13.0"
+    "node": "^24.24.0 || >=26.15.0"
   }
 }

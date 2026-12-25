@@ -13,14 +13,14 @@
     "entries": ["index"],
     "envs": [
       {
+        "target": "node",
+        "version": "24"
+      },
+      {
         "target": "react-native"
       },
       {
         "target": "browser"
-      },
-      {
-        "target": "node",
-        "version": "22"
       }
     ],
     "typescript": true

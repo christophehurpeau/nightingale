@@ -16,7 +16,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
@@ -38,7 +38,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
@@ -63,7 +63,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [22, 24]
+        node-version: [24, 26]
 
     steps:
       - uses: actions/checkout@v7
@@ -83,17 +83,17 @@ jobs:
 
       - name: Test
         run: pnpm run test
-        if: matrix.node-version != 24
+        if: matrix.node-version != 26
 
       - name: Generate Test Coverage
         run: pnpm run test:coverage:generate
-        if: matrix.node-version == 24
+        if: matrix.node-version == 26
         env:
           CI: true
 
       - name: Send results to codecov
         uses: codecov/codecov-action@v7
-        if: matrix.node-version == 24 && github.actor != 'dependabot[bot]'
+        if: matrix.node-version == 26 && github.actor != 'dependabot[bot]'
         with:
           fail_ci_if_error: true
           token: ${{ secrets.CODECOV_TOKEN }}
