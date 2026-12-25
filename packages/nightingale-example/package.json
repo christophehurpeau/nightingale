@@ -64,8 +64,7 @@
     "lint:eslint": "pnpm --dir '../..' exec eslint --quiet 'packages/nightingale-example'",
     "lint:oxlint": "pnpm --dir '../..' exec oxlint --quiet 'packages/nightingale-example'",
     "start": "pnpm run clean:build && rollup --config rollup.config.mjs --watch",
-    "tsc": "tsrs",
-    "tsc:go": "tsc"
+    "tsc": "tsrs"
   },
   "dependencies": {
     "nightingale": "workspace:*",
@@ -74,7 +73,6 @@
   },
   "devDependencies": {
     "@pob/rollup-esbuild": "13.0.0",
-    "@typescript/native": "npm:typescript@7.1.2",
     "tsrs": "7.1.0",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
