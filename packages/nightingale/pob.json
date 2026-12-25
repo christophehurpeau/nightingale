@@ -15,11 +15,11 @@
     "entries": ["index"],
     "envs": [
       {
-        "target": "react-native"
+        "target": "node",
+        "version": "24"
       },
       {
-        "target": "node",
-        "version": "22"
+        "target": "react-native"
       },
       {
         "target": "browser"

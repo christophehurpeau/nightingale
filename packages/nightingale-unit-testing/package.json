@@ -45,16 +45,16 @@
     "watch": "yarn clean:build && rollup --config rollup.config.mjs --watch"
   },
   "dependencies": {
-    "@types/node": ">=22.0.0",
+    "@types/node": ">=24.0.0",
     "nightingale": "workspace:*"
   },
   "devDependencies": {
-    "@pob/rollup-esbuild": "12.4.0",
+    "@pob/rollup-esbuild": "13.0.0",
     "@typescript/native": "npm:typescript@7.1.2",
     "tsrs": "7.1.0",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "engines": {
-    "node": "^22.23.4 || ^24.22.1 || >=26.13.0"
+    "node": "^24.24.0 || >=26.15.0"
   }
 }
