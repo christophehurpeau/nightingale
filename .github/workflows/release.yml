@@ -13,6 +13,11 @@ on:
         required: false
         type: boolean
         default: false
+      publish-only:
+        description: "Publish the last tagged release, without a new version (when its publish failed)"
+        required: false
+        type: boolean
+        default: false
       force:
         description: "Force bump all packages, even without changes"
         required: true
@@ -54,6 +59,10 @@ jobs:
             echo "No git tags found"
             exit 1
           fi
+
+      - name: Checkout the last tagged release
+        if: github.ref == 'refs/heads/main' && inputs.publish-only
+        run: git checkout "$(git describe --tags --abbrev=0)"
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
@@ -65,13 +74,13 @@ jobs:
         run: pnpm exec pob-version --dry-run ${{ inputs.force != 'none' && format('--force={0}', inputs.force) || '' }}
 
       - name: Configure Git user
-        if: github.ref == 'refs/heads/main' && !inputs.dry-run
+        if: github.ref == 'refs/heads/main' && !inputs.dry-run && !inputs.publish-only
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
 
       - name: New version
-        if: github.ref == 'refs/heads/main' && !inputs.dry-run
+        if: github.ref == 'refs/heads/main' && !inputs.dry-run && !inputs.publish-only
         run: |
           pnpm exec pob-version --create-release=github ${{ inputs.force != 'none' && format('--force={0}', inputs.force) || '' }} -m 'chore: release %v [skip ci]'
         env:

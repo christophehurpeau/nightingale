@@ -9,20 +9,17 @@ importers:
   .:
     devDependencies:
       '@pob/eslint-config':
-        specifier: 69.0.0
-        version: 69.0.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)(typescript@7.1.2)
+        specifier: 69.1.0
+        version: 69.1.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
       '@pob/root':
-        specifier: 30.1.0
-        version: 30.1.0
+        specifier: 30.2.0
+        version: 30.2.0
       '@types/node':
         specifier: 24.10.4
         version: 24.10.4
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       '@vitest/coverage-v8':
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
@@ -66,9 +63,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -94,9 +88,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -116,9 +107,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       react-native:
         specifier: 0.83.1
         version: 0.83.1(@babel/core@7.29.7(supports-color@8.1.1))(react@19.2.8)(supports-color@8.1.1)
@@ -168,9 +156,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -205,9 +190,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -239,9 +221,6 @@ importers:
 
   packages/nightingale-level-names:
     devDependencies:
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -254,9 +233,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -279,9 +255,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -332,9 +305,6 @@ importers:
       '@sentry/core':
         specifier: 11.29.0
         version: 11.29.0
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -357,9 +327,6 @@ importers:
       '@types/node':
         specifier: 24.10.4
         version: 24.10.4
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -382,9 +349,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -404,9 +368,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -426,9 +387,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -448,9 +406,6 @@ importers:
       '@pob/rollup-esbuild':
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
-      '@typescript/native':
-        specifier: npm:typescript@7.1.2
-        version: typescript@7.1.2
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -1358,8 +1313,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@pob/eslint-config@69.0.0':
-    resolution: {integrity: sha512-5bFmpYxhpWuTxAcRczjnDytuPPMP/QUp1lCuHa3YbBHEvUItTc4HC0SmvW702FxqWoN+lkPmgPc2Y1BwsUnlkA==}
+  '@pob/eslint-config@69.1.0':
+    resolution: {integrity: sha512-/4J5TUbTn7QRULjjCmZluCMizKzf/qSrGCnOhRNH7rOC6NhgsNTQiLBud/cTJoaeZDqjX+0yfwC6hb0mpHCdKQ==}
     engines: {node: ^24.24.0 || >=26.15.0}
     peerDependencies:
       eslint: ^10.14.0
@@ -1368,8 +1323,8 @@ packages:
       typescript:
         optional: true
 
-  '@pob/eslint-plugin@68.0.0':
-    resolution: {integrity: sha512-AsQSGrYrIPxIsT/dKhBBP/oRpzjynsMz2n71/3XfQibNixpmcxQzGXS7p1tibev1QXdU5n5rd1cCuLLdTmb4DA==}
+  '@pob/eslint-plugin@68.1.0':
+    resolution: {integrity: sha512-s3fh1woMyerw3koi/uItA0jV8+m/TAU1Z5R9TasWxWJIAFZX9xlNBgetDOssznq5+oDq+O3/glduT44bK88Nrw==}
     engines: {node: ^24.24.0 || >=26.15.0}
     peerDependencies:
       eslint: ^10.0.2
@@ -1394,13 +1349,13 @@ packages:
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
-  '@pob/root@30.1.0':
-    resolution: {integrity: sha512-OL4Xeb0WF/p7+VlMgMRZwu6LVsi2/8kQvXVxroE8vLCUVvEZ/E3l5zGK0rE7w1rsNN+V+I+fb6/aYN2vCuGkhw==}
+  '@pob/root@30.2.0':
+    resolution: {integrity: sha512-en1BIJWx3HrtXNognV84iS8YzmdUspIv8oqXA2Z1hfxE4+zAi9qHMNvDVqrtQY09zgg+fKV63GAzKOzsA3yV9Q==}
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
-  '@pob/version@10.0.0':
-    resolution: {integrity: sha512-0Js2DlCuSgeUP4QrYbKW27SE89pDpYp5KuyEjWpTkQfXn3fhzMUY05DoAn+77OBnfIwpApA8oTSHmxv6P2vkzg==}
+  '@pob/version@10.1.0':
+    resolution: {integrity: sha512-6Qnps4gndoI+u3UlQI5gbKn8C5UpbgrrFZiNF37hPMyIEU0bUgxuhytq7H8phB8QevlCixCzjrlJ9VXgAaP55A==}
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
@@ -1967,132 +1922,6 @@ packages:
   '@typescript-eslint/visitor-keys@8.77.0':
     resolution: {integrity: sha512-e9PamQeZQ8a69fJwJ4jX18GIGFUgnax2uKBVWJlXznN7wJI8crevWDo3hKIDE5Yw9MAwlb7ICG/uV3DAq4EfsQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-
-  '@typescript/typescript-aix-ppc64@7.1.2':
-    resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [ppc64]
-    os: [aix]
-
-  '@typescript/typescript-android-arm64@7.1.2':
-    resolution: {integrity: sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [android]
-
-  '@typescript/typescript-darwin-arm64@7.1.2':
-    resolution: {integrity: sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@typescript/typescript-darwin-x64@7.1.2':
-    resolution: {integrity: sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [darwin]
-
-  '@typescript/typescript-freebsd-arm64@7.1.2':
-    resolution: {integrity: sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [freebsd]
-
-  '@typescript/typescript-freebsd-x64@7.1.2':
-    resolution: {integrity: sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [freebsd]
-
-  '@typescript/typescript-linux-arm64@7.1.2':
-    resolution: {integrity: sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [linux]
-
-  '@typescript/typescript-linux-arm@7.1.2':
-    resolution: {integrity: sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm]
-    os: [linux]
-
-  '@typescript/typescript-linux-loong64@7.1.2':
-    resolution: {integrity: sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==}
-    engines: {node: '>=16.20.0'}
-    cpu: [loong64]
-    os: [linux]
-
-  '@typescript/typescript-linux-mips64el@7.1.2':
-    resolution: {integrity: sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [mips64el]
-    os: [linux]
-
-  '@typescript/typescript-linux-ppc64@7.1.2':
-    resolution: {integrity: sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==}
-    engines: {node: '>=16.20.0'}
-    cpu: [ppc64]
-    os: [linux]
-
-  '@typescript/typescript-linux-riscv64@7.1.2':
-    resolution: {integrity: sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [riscv64]
-    os: [linux]
-
-  '@typescript/typescript-linux-s390x@7.1.2':
-    resolution: {integrity: sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [s390x]
-    os: [linux]
-
-  '@typescript/typescript-linux-x64@7.1.2':
-    resolution: {integrity: sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [linux]
-
-  '@typescript/typescript-netbsd-arm64@7.1.2':
-    resolution: {integrity: sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [netbsd]
-
-  '@typescript/typescript-netbsd-x64@7.1.2':
-    resolution: {integrity: sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [netbsd]
-
-  '@typescript/typescript-openbsd-arm64@7.1.2':
-    resolution: {integrity: sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [openbsd]
-
-  '@typescript/typescript-openbsd-x64@7.1.2':
-    resolution: {integrity: sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [openbsd]
-
-  '@typescript/typescript-sunos-x64@7.1.2':
-    resolution: {integrity: sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [sunos]
-
-  '@typescript/typescript-win32-arm64@7.1.2':
-    resolution: {integrity: sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [win32]
-
-  '@typescript/typescript-win32-x64@7.1.2':
-    resolution: {integrity: sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [win32]
 
   '@typescript/typescript6@6.0.2':
     resolution: {integrity: sha512-mbCddXd+jm7hfx7w2YU64/Av4/NqqeG3GoRZgxPcgoTxYjhrcfJRw9ULch71SS4G+Q3bOXFhRvPqjguN0Hyp5w==}
@@ -3354,21 +3183,21 @@ packages:
     resolution: {integrity: sha512-8Ofs/AUQh8MaEcrlq5xOX0CQ9ypTF5dl78mjlMNfOK08fzpgTHQRQPBxcPlEtIw0yRpws+Zo/3r+5WRby7u3Gg==}
     engines: {node: '>= 0.6'}
 
-  nightingale-levels@18.2.0:
-    resolution: {integrity: sha512-kl3OKYQCWjcTvlTDgwBq2QcRajmEyD5VV9jf2sHF27SOgY/Fhf2YxSzeqFO6u+GSyU1uNMD9xg2N04949022aA==}
-    engines: {node: '>=22.18.0'}
+  nightingale-levels@19.0.0:
+    resolution: {integrity: sha512-Y5sQEaWgZN33OzvDLK6u5sYuVvr5iyCpJLQvmmXFS1jkLTa/k2xlclYbBgG9DOUsks1O9M9uO+vwoUxVsyAzpA==}
+    engines: {node: ^24.24.0 || >=26.15.0}
 
-  nightingale-logger@18.3.0:
-    resolution: {integrity: sha512-NboLpUO8mxUMA8vWdHcyLGPCk3gejvf/JhYjNRT84JSpXyzGiwztNAQ3wg2OXPKBnJMLtvZzHuK+8XqFo3SrCQ==}
-    engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
+  nightingale-logger@19.0.0:
+    resolution: {integrity: sha512-yltS+E0c6ljigL3Vvl7G50HZ3MfW8PntVaIwI8tJ+omQu+XeRWWLqtaJRX3FQcWhTCYTQdpp3CLsOE5pxeZ2fQ==}
+    engines: {node: ^24.24.0 || >=26.15.0}
 
-  nightingale-types@18.2.0:
-    resolution: {integrity: sha512-4eGgasLzIzyeAXz2ASosL3RHZ8awLMLrYV/xCeYbFN+dJFJ9Wx0y/vztFrOno2QmWXiDrYpyaH6Vi3Jdc389QQ==}
-    engines: {node: '>=22.18.0'}
+  nightingale-types@19.0.0:
+    resolution: {integrity: sha512-BoKo6+gKoJ9YKUFj3HJ10hL6XohrIwDZpzuEg3zxyF12X9M6rHV/ORABNkMeh45HG40q+mVae5kDgaQsjHWk0A==}
+    engines: {node: ^24.24.0 || >=26.15.0}
 
-  nightingale@18.3.0:
-    resolution: {integrity: sha512-1Gb2qhE3qdv3jUPtLxrbHvPGh227zUbw1L94C0JcjIYPbHyWs/eEQs9E05ubPG7/1zie2uS0v7CodynjHZqoYw==}
-    engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
+  nightingale@19.0.0:
+    resolution: {integrity: sha512-DLmEHXIUOCQcMD6VsZNB4QBsEnpopekMOueuKByt9F6KKgXKS6QNHKSC9PrbKkSAJ2dvwY7BmLlzSsrzJTA+pw==}
+    engines: {node: ^24.24.0 || >=26.15.0}
 
   node-fetch@2.7.0:
     resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
@@ -3526,8 +3355,8 @@ packages:
     resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
     engines: {node: '>=4'}
 
-  pob-dependencies@30.0.0:
-    resolution: {integrity: sha512-e75/6smOAzTg8hJBMNRm33LoI7eD1h8IcqU5uU6Ty+DJ9eVhc56kR3lS3EwbWLXeF3se1XPKAY1LYGPPEHpymQ==}
+  pob-dependencies@30.1.0:
+    resolution: {integrity: sha512-QzhrW44AQyorY17twtYgm5HH4vqoEs3kybL7lO5LcaMJ0rgVnDAYixEGZNmXLsF51n1YQALmsx/YZxEQHRP2pw==}
     engines: {node: ^24.24.0 || >=26.15.0}
 
   postcss-value-parser@4.2.0:
@@ -3888,11 +3717,6 @@ packages:
   typescript@6.0.3:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
     engines: {node: '>=14.17'}
-    hasBin: true
-
-  typescript@7.1.2:
-    resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
-    engines: {node: '>=16.20.0'}
     hasBin: true
 
   ua-parser-js@1.0.42:
@@ -4774,14 +4598,14 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.99.0':
     optional: true
 
-  '@pob/eslint-config@69.0.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)(typescript@7.1.2)':
+  '@pob/eslint-config@69.1.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)':
     dependencies:
       '@eslint/json': 2.1.2
-      '@pob/eslint-plugin': 68.0.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))
-      '@typescript-eslint/parser': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)(typescript@7.1.2)
+      '@pob/eslint-plugin': 68.1.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))
+      '@typescript-eslint/parser': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)
       check-package-dependencies: 13.3.0(eslint@10.17.0(supports-color@8.1.1))
       eslint: 10.17.0(supports-color@8.1.1)
-      eslint-plugin-import-x: 4.20.4(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)(typescript@7.1.2))(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)
+      eslint-plugin-import-x: 4.20.4(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0))(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)
       eslint-plugin-n: 18.6.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))
       eslint-plugin-regexp: 3.3.3(eslint@10.17.0(supports-color@8.1.1))
       eslint-plugin-unicorn: 81.0.2(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))
@@ -4795,7 +4619,7 @@ snapshots:
       - ts-declaration-location
       - tsrs
 
-  '@pob/eslint-plugin@68.0.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))':
+  '@pob/eslint-plugin@68.1.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))':
     dependencies:
       eslint: 10.17.0(supports-color@8.1.1)
     optionalDependencies:
@@ -4816,12 +4640,12 @@ snapshots:
     dependencies:
       rollup: 5.2.1
 
-  '@pob/root@30.1.0':
+  '@pob/root@30.2.0':
     dependencies:
       '@commitlint/format': 21.3.0
       '@commitlint/lint': 21.3.0
       '@commitlint/types': 21.3.0
-      '@pob/version': 10.0.0
+      '@pob/version': 10.1.0
       conventional-changelog-conventionalcommits: 10.4.3
       conventional-changelog-writer: 9.3.0
       conventional-commits-parser: 7.1.6
@@ -4831,7 +4655,7 @@ snapshots:
       oxlint: 1.99.0(oxlint-tsgolint@7.1.2000)
       oxlint-tsgolint: 7.1.2000
       picomatch: 4.0.7
-      pob-dependencies: 30.0.0
+      pob-dependencies: 30.1.0
       semver: 7.8.6
       unbash: 6.0.6
     transitivePeerDependencies:
@@ -4839,14 +4663,14 @@ snapshots:
       - svelte
       - vite-plus
 
-  '@pob/version@10.0.0':
+  '@pob/version@10.1.0':
     dependencies:
       commander: 15.1.0
       conventional-changelog-conventionalcommits: 10.4.3
       conventional-changelog-preset-loader: 6.0.1
       conventional-changelog-writer: 9.3.0
       conventional-commits-parser: 7.1.6
-      nightingale: 18.3.0
+      nightingale: 19.0.0
       semver: 7.8.6
 
   '@react-native/assets-registry@0.83.1': {}
@@ -5247,11 +5071,11 @@ snapshots:
     dependencies:
       '@types/yargs-parser': 21.0.3
 
-  '@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)(typescript@7.1.2)':
+  '@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.77.0
       '@typescript-eslint/types': 8.77.0
-      '@typescript-eslint/typescript-estree': 8.77.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(tsrs@7.1.0)(typescript@7.1.2)
+      '@typescript-eslint/typescript-estree': 8.77.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(tsrs@7.1.0)
       '@typescript-eslint/visitor-keys': 8.77.0
       debug: 4.4.3(supports-color@8.1.1)
       eslint: 10.17.0(supports-color@8.1.1)
@@ -5281,7 +5105,7 @@ snapshots:
 
   '@typescript-eslint/types@8.77.0': {}
 
-  '@typescript-eslint/typescript-estree@8.77.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(tsrs@7.1.0)(typescript@7.1.2)':
+  '@typescript-eslint/typescript-estree@8.77.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)(tsrs@7.1.0)':
     dependencies:
       '@typescript-eslint/project-service': 8.77.0(@typescript/typescript6@6.0.2)(supports-color@8.1.1)
       '@typescript-eslint/tsconfig-utils': 8.77.0(@typescript/typescript6@6.0.2)
@@ -5294,7 +5118,6 @@ snapshots:
       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
       typescript: '@typescript/typescript6@6.0.2'
     optionalDependencies:
-      '@typescript/native': typescript@7.1.2
       tsrs: 7.1.0
     transitivePeerDependencies:
       - supports-color
@@ -5303,69 +5126,6 @@ snapshots:
     dependencies:
       '@typescript-eslint/types': 8.77.0
       eslint-visitor-keys: 5.0.1
-
-  '@typescript/typescript-aix-ppc64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-android-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-darwin-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-darwin-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-freebsd-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-freebsd-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-arm@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-loong64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-mips64el@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-ppc64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-riscv64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-s390x@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-netbsd-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-netbsd-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-openbsd-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-openbsd-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-sunos-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-win32-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-win32-x64@7.1.2':
-    optional: true
 
   '@typescript/typescript6@6.0.2':
     dependencies:
@@ -5874,7 +5634,7 @@ snapshots:
       eslint: 10.17.0(supports-color@8.1.1)
       eslint-compat-utils: 0.5.1(eslint@10.17.0(supports-color@8.1.1))
 
-  eslint-plugin-import-x@4.20.4(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)(typescript@7.1.2))(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1):
+  eslint-plugin-import-x@4.20.4(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0))(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       cjs-module-lexer: 2.3.0
       comment-parser: 1.4.7
@@ -5888,7 +5648,7 @@ snapshots:
       stable-hash-x: 0.2.0
       unrs-resolver: 1.13.0
     optionalDependencies:
-      '@typescript-eslint/parser': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)(typescript@7.1.2)
+      '@typescript-eslint/parser': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(tsrs@7.1.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -6706,25 +6466,25 @@ snapshots:
 
   negotiator@1.0.0: {}
 
-  nightingale-levels@18.2.0: {}
+  nightingale-levels@19.0.0: {}
 
-  nightingale-logger@18.3.0:
+  nightingale-logger@19.0.0:
     dependencies:
       '@types/node': 24.10.4
-      nightingale-levels: 18.2.0
-      nightingale-types: 18.2.0
+      nightingale-levels: 19.0.0
+      nightingale-types: 19.0.0
 
-  nightingale-types@18.2.0:
+  nightingale-types@19.0.0:
     dependencies:
-      nightingale-levels: 18.2.0
+      nightingale-levels: 19.0.0
 
-  nightingale@18.3.0:
+  nightingale@19.0.0:
     dependencies:
       '@types/node': 24.10.4
       ansi-styles: 7.0.0
-      nightingale-levels: 18.2.0
-      nightingale-logger: 18.3.0
-      nightingale-types: 18.2.0
+      nightingale-levels: 19.0.0
+      nightingale-logger: 19.0.0
+      nightingale-types: 19.0.0
 
   node-fetch@2.7.0:
     dependencies:
@@ -6899,7 +6659,7 @@ snapshots:
 
   pluralize@8.0.0: {}
 
-  pob-dependencies@30.0.0: {}
+  pob-dependencies@30.1.0: {}
 
   postcss-value-parser@4.2.0: {}
 
@@ -7301,30 +7061,6 @@ snapshots:
       yaml: 2.9.1
 
   typescript@6.0.3: {}
-
-  typescript@7.1.2:
-    optionalDependencies:
-      '@typescript/typescript-aix-ppc64': 7.1.2
-      '@typescript/typescript-android-arm64': 7.1.2
-      '@typescript/typescript-darwin-arm64': 7.1.2
-      '@typescript/typescript-darwin-x64': 7.1.2
-      '@typescript/typescript-freebsd-arm64': 7.1.2
-      '@typescript/typescript-freebsd-x64': 7.1.2
-      '@typescript/typescript-linux-arm': 7.1.2
-      '@typescript/typescript-linux-arm64': 7.1.2
-      '@typescript/typescript-linux-loong64': 7.1.2
-      '@typescript/typescript-linux-mips64el': 7.1.2
-      '@typescript/typescript-linux-ppc64': 7.1.2
-      '@typescript/typescript-linux-riscv64': 7.1.2
-      '@typescript/typescript-linux-s390x': 7.1.2
-      '@typescript/typescript-linux-x64': 7.1.2
-      '@typescript/typescript-netbsd-arm64': 7.1.2
-      '@typescript/typescript-netbsd-x64': 7.1.2
-      '@typescript/typescript-openbsd-arm64': 7.1.2
-      '@typescript/typescript-openbsd-x64': 7.1.2
-      '@typescript/typescript-sunos-x64': 7.1.2
-      '@typescript/typescript-win32-arm64': 7.1.2
-      '@typescript/typescript-win32-x64': 7.1.2
 
   ua-parser-js@1.0.42: {}
 
