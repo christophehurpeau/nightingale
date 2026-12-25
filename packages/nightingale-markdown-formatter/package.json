@@ -33,12 +33,10 @@
     }
   },
   "scripts": {
-    "clean": "yarn clean:build",
     "lint": "pnpm run lint:oxlint && pnpm run lint:eslint",
     "lint:eslint": "pnpm --dir '../..' exec eslint --quiet 'packages/nightingale-markdown-formatter'",
     "lint:oxlint": "pnpm --dir '../..' exec oxlint --quiet 'packages/nightingale-markdown-formatter'",
-    "test": "pnpm run --dir '../..' test -- 'packages/nightingale-markdown-formatter'",
-    "watch": "yarn clean:build && rollup --config rollup.config.mjs --watch"
+    "test": "pnpm run --dir '../..' test -- 'packages/nightingale-markdown-formatter'"
   },
   "dependencies": {
     "nightingale": "workspace:*"
