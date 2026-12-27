@@ -19,16 +19,14 @@ Records of level `ERROR` and above use `console.error`, the others `console.log`
 
 ## Bundler
 
-The packages read `process.env.NODE_ENV`, and `nightingale` also reads `process.env.DEBUG` when it is loaded. `nightingale-app-console` reads `process.env.NIGHTINGALE_APP_MIN_LEVEL` and `process.env.NIGHTINGALE_LIB_MIN_LEVEL`. The bundler must replace them, otherwise the page fails with `process is not defined`.
+The packages read `process.env.NODE_ENV`, and `nightingale-app-console` reads `process.env.NIGHTINGALE_APP_MIN_LEVEL` and `process.env.NIGHTINGALE_LIB_MIN_LEVEL`. The bundler must replace them, otherwise the page fails with `process is not defined`.
 
-`vite build` replaces them. The Vite dev server replaces only `NODE_ENV` in dependencies, so define the others:
+`vite build` replaces them. The Vite dev server replaces only `NODE_ENV` in dependencies, so define the others if you use `nightingale-app-console`:
 
 ```js
 // vite.config.js
 export default {
   define: {
-    "process.env.DEBUG": "undefined",
-    // only with nightingale-app-console
     "process.env.NIGHTINGALE_APP_MIN_LEVEL": "undefined",
     "process.env.NIGHTINGALE_LIB_MIN_LEVEL": "undefined",
   },

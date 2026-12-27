@@ -14,7 +14,7 @@ localStorage.setItem("debug", "app:*");
 
 Or in the URL, where the name is case insensitive: `?DEBUG=app:*`. Without quotes, and with `,` not encoded as `%2C`.
 
-When both are set, the values are joined. A regular expression then throws, because it cannot be combined.
+When both are set, the values are joined. A regular expression is then ignored, because it cannot be combined.
 
 ## On Node.js
 
@@ -40,11 +40,11 @@ To change the level of all the loggers of `nightingale-app-console`, use its [en
 
 - `*` has a meaning only alone or in a final `:*`. `app*` matches nothing else than the key `app*`.
 - A regular expression has no flags and must be the whole value.
-- An invalid value throws. On Node.js, that includes a value meant for another tool, such as `DEBUG=express.*`: importing `nightingale` fails.
+- The parts that are not valid, such as `express.*` meant for another tool, are ignored with a warning.
 
 ## In your own handler
 
-`createFindDebugLevel` parses a value and returns a function that gives the minimum level for a key:
+`createFindDebugLevel` parses a value and returns a function that gives the minimum level for a key. It throws when the value is not valid:
 
 ```ts
 import { Level, createFindDebugLevel } from "nightingale";

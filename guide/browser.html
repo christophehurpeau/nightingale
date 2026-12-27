@@ -5,12 +5,12 @@
 <title>Browser - nightingale</title>
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
 <link href="/nightingale/static/css/styles.58b89e605b.css" rel="stylesheet">
-<link rel="preload" href="/nightingale/static/js/async/route-512dd5dd131d.4152688911.js" as="script">
+<link rel="preload" href="/nightingale/static/js/async/route-512dd5dd131d.44f4526551.js" as="script">
 <script defer src="/nightingale/static/js/styles.a61fa8a9f5.js"></script>
 <script defer src="/nightingale/static/js/lib-react.7020ca44dd.js"></script>
 <script defer src="/nightingale/static/js/lib-router.fa3daa66a7.js"></script>
 <script defer src="/nightingale/static/js/3.d1ac915905.js"></script>
-<script defer src="/nightingale/static/js/index.d59bd54ea6.js"></script>
+<script defer src="/nightingale/static/js/index.6c90dbc7c5.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.2.1">
 <link rel="alternate" type="text/markdown" href="https://christophehurpeau.github.io/nightingale/guide/browser.md">
@@ -33,13 +33,11 @@
 <p><a href="/nightingale/guide/getting-started#with-the-default-setup" class="rp-link"><code>nightingale-app-console</code></a> does this setup for you and uses <code>ConsoleHandler</code> on Node.js, which suits code that runs on both sides.</p>
 <p>Records of level <code>ERROR</code> and above use <code>console.error</code>, the others <code>console.log</code>.</p>
 <h2 class="rp-toc-include" id="bundler"><a href="#bundler" class="rp-header-anchor rp-link" aria-hidden="true" tabindex="-1">#</a>Bundler</h2>
-<p>The packages read <code>process.env.NODE_ENV</code>, and <code>nightingale</code> also reads <code>process.env.DEBUG</code> when it is loaded. <code>nightingale-app-console</code> reads <code>process.env.NIGHTINGALE_APP_MIN_LEVEL</code> and <code>process.env.NIGHTINGALE_LIB_MIN_LEVEL</code>. The bundler must replace them, otherwise the page fails with <code>process is not defined</code>.</p>
-<p><code>vite build</code> replaces them. The Vite dev server replaces only <code>NODE_ENV</code> in dependencies, so define the others:</p>
+<p>The packages read <code>process.env.NODE_ENV</code>, and <code>nightingale-app-console</code> reads <code>process.env.NIGHTINGALE_APP_MIN_LEVEL</code> and <code>process.env.NIGHTINGALE_LIB_MIN_LEVEL</code>. The bundler must replace them, otherwise the page fails with <code>process is not defined</code>.</p>
+<p><code>vite build</code> replaces them. The Vite dev server replaces only <code>NODE_ENV</code> in dependencies, so define the others if you use <code>nightingale-app-console</code>:</p>
 <div class="rp-codeblock language-js"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="js"><code><span class="line"><span style="color:var(--shiki-token-comment)">// vite.config.js</span></span>
 <span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  define</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
-<span class="line"><span style="color:var(--shiki-token-string-expression)">    &quot;process.env.DEBUG&quot;</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;undefined&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
-<span class="line"><span style="color:var(--shiki-token-comment)">    // only with nightingale-app-console</span></span>
 <span class="line"><span style="color:var(--shiki-token-string-expression)">    &quot;process.env.NIGHTINGALE_APP_MIN_LEVEL&quot;</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;undefined&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-token-string-expression)">    &quot;process.env.NIGHTINGALE_LIB_MIN_LEVEL&quot;</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;undefined&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
