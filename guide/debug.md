@@ -18,23 +18,13 @@ When both are set, the values are joined. A regular expression then throws, beca
 
 ## On Node.js
 
-`ConsoleHandler` reads the `DEBUG` environment variable when `nightingale` is loaded. The records below the level given to its constructor are filtered out first, so `DEBUG` has no effect unless you reset `minLevel`:
-
-```ts
-import { ConsoleHandler, Level, configure } from "nightingale";
-
-const consoleHandler = new ConsoleHandler(Level.INFO);
-// let DEBUG decide below INFO
-consoleHandler.minLevel = Level.ALL;
-
-configure([{ handlers: [consoleHandler] }]);
-```
+`ConsoleHandler` reads the `DEBUG` environment variable when `nightingale` is loaded, also in the setup of `nightingale-app-console`:
 
 ```sh
 DEBUG=app:* node .
 ```
 
-Without `DEBUG`, this handler still starts at `INFO`. With `nightingale-app-console`, use [`NIGHTINGALE_APP_MIN_LEVEL`](https://christophehurpeau.github.io/nightingale/guide/getting-started.md#with-the-default-setup) instead.
+To change the level of all the loggers of `nightingale-app-console`, use its [environment variables](https://christophehurpeau.github.io/nightingale/guide/getting-started.md#with-the-default-setup).
 
 ## Values
 
