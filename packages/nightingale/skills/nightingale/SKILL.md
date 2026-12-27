@@ -81,7 +81,7 @@ configure([
 - The handlers of all matching entries add up, in order. `stop: true` is what prevents a record from being printed twice.
 - `key: "app"` matches this key only. Use a pattern for the children.
 - In a browser, use `BrowserConsoleHandler`.
-- To see more logs without a code change: `DEBUG=app:*` on Node.js. With `nightingale-app-console`, also `NIGHTINGALE_APP_MIN_LEVEL` or `NIGHTINGALE_LIB_MIN_LEVEL`, set to a number (`100` for debug), never to a name.
+- To see more logs without a code change: `DEBUG=app:*` on Node.js. With `nightingale-app-console`, also `NIGHTINGALE_APP_MIN_LEVEL` or `NIGHTINGALE_LIB_MIN_LEVEL`, set to a number (`100` for debug): a name is ignored.
 
 Add a handler to an existing setup with `true` as second argument, so that it comes before the entries that have `stop: true`:
 
