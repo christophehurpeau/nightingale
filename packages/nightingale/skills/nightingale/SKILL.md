@@ -114,22 +114,6 @@ For HTTP requests, use the default export of `nightingale-web-processor` as the 
 
 ## Common mistakes
 
-### Critical: metadata that JSON cannot represent
-
-Outside a terminal, `ConsoleHandler` prints JSON. A `bigint` or a circular object then throws from the log call, in production only.
-
-```ts
-import { Logger } from "nightingale-logger";
-
-const logger = new Logger("app");
-declare const total: bigint;
-
-// Wrong
-logger.info("paid", { total });
-// Correct
-logger.info("paid", { total: String(total) });
-```
-
 ### High: expecting the context in production logs
 
 The JSON output has no context. Copy the fields you need into `record.extra` with a processor, as above, or put them in the metadata.

@@ -16,21 +16,34 @@ function map2object(map: Map<unknown, unknown>): unknown {
   return object;
 }
 
+const toSerializable = (value: unknown): unknown => {
+  if (typeof value === "bigint") return value.toString();
+  if (value instanceof Map) return map2object(value);
+  if (value instanceof Error) {
+    return { message: value.message, stack: value.stack };
+  }
+  return value;
+};
+
+/** Never throws on a bigint or a circular reference: a log call must not fail. */
 function stringify(value: unknown, space?: number | string): string {
+  // from the root to the object being serialized: `serialized` is what
+  // JSON.stringify iterates on, `original` what a circular reference points to
+  const ancestors: { original: unknown; serialized: unknown }[] = [];
   return JSON.stringify(
     value,
-    (key, objectValue) => {
-      if (objectValue instanceof Map) {
-        return map2object(objectValue);
+    function (this: unknown, key, original: unknown) {
+      while (ancestors.length > 0 && ancestors.at(-1)!.serialized !== this) {
+        ancestors.pop();
       }
-      if (objectValue instanceof Error) {
-        return {
-          message: objectValue.message,
-          stack: objectValue.stack,
-        };
+      if (ancestors.some((ancestor) => ancestor.original === original)) {
+        return "[Circular]";
       }
-
-      return objectValue as unknown;
+      const serialized = toSerializable(original);
+      if (typeof serialized === "object" && serialized !== null) {
+        ancestors.push({ original, serialized });
+      }
+      return serialized;
     },
     space,
   );

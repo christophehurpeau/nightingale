@@ -56,7 +56,7 @@ See [Configuration](./configuration.md) for the matching rules.
 
 `ConsoleHandler` prints colored text when `stdout` is a terminal and one JSON object per line otherwise. Set `NIGHTINGALE_CONSOLE_FORMATTER=ansi` to keep the text format, for example in CI. Records of level `ERROR` and above go to `stderr`, the others to `stdout`.
 
-The JSON output does not contain the [context](./loggers.md#context). It cannot represent a `bigint` or a circular reference: the log call then throws a `TypeError`.
+The JSON output does not contain the [context](./loggers.md#context). A `bigint` is written as a string, and a circular reference as `"[Circular]"`.
 
 ## With the default setup
 
