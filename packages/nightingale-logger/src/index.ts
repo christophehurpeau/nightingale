@@ -369,9 +369,10 @@ export class Logger {
    * try {
    *   throw new Error('Always throws here');
    * } catch (error) {
-   *   logger.error('caught error', { error });
+   *   logger.fatal('caught error', { error });
    *   process.exit(1);
    * }
+   * ```
    */
   fatal<T extends Metadata>(
     messageOrError: Error | string,
@@ -533,7 +534,6 @@ export class Logger {
    * Finds difference between when this method
    * was called and when the respective time method
    * was called, then logs out the difference
-   * and deletes the original record
    */
   timeEnd<T extends Metadata>(
     startTime: number,
@@ -609,7 +609,7 @@ export class Logger {
    * ```
    *
    */
-  enter<T extends Metadata, Fn extends (...args: unknown[]) => unknown>(
+  enter<T extends Metadata, Fn extends (...args: never[]) => unknown>(
     fn: Fn,
     metadata?: T,
     metadataStyles?: MetadataStyles<ExtendedFunctionNameMetadata & T>,
@@ -635,7 +635,7 @@ export class Logger {
    * }
    * ```
    */
-  exit<T extends Metadata, Fn extends (...args: unknown[]) => unknown>(
+  exit<T extends Metadata, Fn extends (...args: never[]) => unknown>(
     fn: Fn,
     metadata?: T,
     metadataStyles?: MetadataStyles<ExtendedFunctionNameMetadata & T>,
@@ -662,25 +662,25 @@ export class Logger {
    * }
    * ```
    */
-  wrap<Fn extends (...args: unknown[]) => unknown>(
+  wrap<Fn extends (...args: never[]) => unknown>(
     fn: Fn,
     callback: () => void,
   ): void;
 
-  wrap<T extends Metadata, Fn extends (...args: unknown[]) => unknown>(
+  wrap<T extends Metadata, Fn extends (...args: never[]) => unknown>(
     fn: Fn,
     metadata: T,
     callback: () => void,
   ): void;
 
-  wrap<T extends Metadata, Fn extends (...args: unknown[]) => unknown>(
+  wrap<T extends Metadata, Fn extends (...args: never[]) => unknown>(
     fn: Fn,
     metadata: T,
     metadataStyles: MetadataStyles<T>,
     callback: () => void,
   ): void;
 
-  wrap<T extends Metadata, Fn extends (...args: unknown[]) => unknown>(
+  wrap<T extends Metadata, Fn extends (...args: never[]) => unknown>(
     fn: Fn,
     option1: T | (() => void),
     option2?: MetadataStyles<T> | (() => void),

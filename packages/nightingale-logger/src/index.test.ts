@@ -66,3 +66,25 @@ test("the metadata passed is not changed", () => {
     );
   }
 });
+
+test("enter, exit and wrap accept functions with typed parameters", () => {
+  const logger = new Logger("test");
+  logger.addRecord = vi.fn();
+  function createOrder(userId: string, total: number): string {
+    return `${userId} ${total}`;
+  }
+  const callback = vi.fn();
+  logger.enter(createOrder, { userId: "1" });
+  logger.exit(createOrder);
+  logger.wrap(createOrder, callback);
+
+  expect(callback).toHaveBeenCalledTimes(1);
+  expect(logger.addRecord).toHaveBeenCalledTimes(4);
+  expect(logger.addRecord).toHaveBeenNthCalledWith(
+    1,
+    expect.objectContaining({
+      message: "enter",
+      metadata: { userId: "1", functionName: "createOrder" },
+    }),
+  );
+});
