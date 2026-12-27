@@ -96,7 +96,8 @@ const createHandler = <S extends SentryRequiredMethods>(
         type: getBreadcrumbType(record),
         message: record.message,
         data: record.metadata,
-        timestamp: record.datetime.getTime(),
+        // in seconds, unlike Date
+        timestamp: record.datetime.getTime() / 1000,
       });
     }
   };
