@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  Deprecated, use String from nightingale instead
+  Deprecated: use StringHandler from nightingale
 </p>
 
 <p align="center">
