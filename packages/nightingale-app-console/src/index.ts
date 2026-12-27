@@ -1,5 +1,6 @@
 import { Level, Logger, configure } from "nightingale";
 import { ConsoleHandler } from "./ConsoleHandler.ts";
+import { readMinLevel } from "./readMinLevel.ts";
 import { setup } from "./setup.ts";
 
 export { configure, addConfig, levels, Level } from "nightingale";
@@ -9,21 +10,17 @@ export const appLogger = logger;
 
 setup(logger);
 
-const appMinLevel = (() => {
-  if (
-    process.env.NIGHTINGALE_APP_MIN_LEVEL !== undefined &&
-    process.env.NIGHTINGALE_APP_MIN_LEVEL !== ""
-  ) {
-    return Number(process.env.NIGHTINGALE_APP_MIN_LEVEL);
-  }
-  return process.env.NODE_ENV !== "production" ? Level.DEBUG : Level.INFO;
-})();
+const appMinLevel = readMinLevel(
+  "NIGHTINGALE_APP_MIN_LEVEL",
+  () => process.env.NIGHTINGALE_APP_MIN_LEVEL,
+  process.env.NODE_ENV !== "production" ? Level.DEBUG : Level.INFO,
+);
 
-const libMinLevel =
-  process.env.NIGHTINGALE_LIB_MIN_LEVEL !== undefined &&
-  process.env.NIGHTINGALE_LIB_MIN_LEVEL !== ""
-    ? Number(process.env.NIGHTINGALE_LIB_MIN_LEVEL)
-    : Level.INFO;
+const libMinLevel = readMinLevel(
+  "NIGHTINGALE_LIB_MIN_LEVEL",
+  () => process.env.NIGHTINGALE_LIB_MIN_LEVEL,
+  Level.INFO,
+);
 
 configure(
   appMinLevel !== libMinLevel
