@@ -154,10 +154,6 @@ const logger = new Logger("app");
 logger.info("created", { order });
 ```
 
-### Medium: reusing a metadata object that has a context
-
-`logger.info("x", { context: {...} })` sets the context of one record, and deletes `context` from the object. Pass a new object each time.
-
 ## Command line tools
 
 `new LoggerCLI("name", { json })` prints without `configure`, at every level. Its `child()` and `context()` return a plain `Logger` that is not configured: create another `LoggerCLI`.
