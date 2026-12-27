@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [19.0.1](https://github.com/christophehurpeau/nightingale/compare/v19.0.0...v19.0.1) (2026-12-27)
+
+### Bug Fixes
+
+* **nightingale-logger:** accept functions with typed parameters in enter, exit and wrap ([#1441](https://github.com/christophehurpeau/nightingale/issues/1441))
+
 ## [19.0.0](https://github.com/christophehurpeau/nightingale/compare/v18.3.0...v19.0.0) (2026-12-25)
 
 ### ⚠ BREAKING CHANGES

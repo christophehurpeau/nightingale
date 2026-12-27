@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [19.0.1](https://github.com/christophehurpeau/nightingale/compare/v19.0.0...v19.0.1) (2026-12-27)
+
+### Bug Fixes
+
+* declare the side effects of the packages that configure logging ([#1435](https://github.com/christophehurpeau/nightingale/issues/1435))
+* ignore the invalid level variables, and read them without process ([#1444](https://github.com/christophehurpeau/nightingale/issues/1444))
+
+Version bump for dependency: nightingale
+
+
 ## [19.0.0](https://github.com/christophehurpeau/nightingale/compare/v18.3.0...v19.0.0) (2026-12-25)
 
 ### ⚠ BREAKING CHANGES

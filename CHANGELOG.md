@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [19.0.1](https://github.com/christophehurpeau/nightingale/compare/v19.0.0...v19.0.1) (2026-12-27)
+
+### Bug Fixes
+
+* add the missing types of the deprecated packages ([#1443](https://github.com/christophehurpeau/nightingale/issues/1443))
+* declare the side effects of the packages that configure logging ([#1435](https://github.com/christophehurpeau/nightingale/issues/1435))
+* ignore the invalid level variables, and read them without process ([#1444](https://github.com/christophehurpeau/nightingale/issues/1444))
+* **nightingale-logger:** accept functions with typed parameters in enter, exit and wrap ([#1441](https://github.com/christophehurpeau/nightingale/issues/1441))
+* **nightingale-logger:** do not change the metadata passed ([#1440](https://github.com/christophehurpeau/nightingale/issues/1440))
+* **nightingale-sentry:** send the breadcrumb timestamps in seconds ([#1437](https://github.com/christophehurpeau/nightingale/issues/1437))
+* **nightingale:** apply DEBUG to ConsoleHandler ([#1433](https://github.com/christophehurpeau/nightingale/issues/1433))
+* **nightingale:** close the group of LoggerCLI when the function throws ([#1442](https://github.com/christophehurpeau/nightingale/issues/1442))
+* **nightingale:** do not match other keys with the same start in debug values ([#1438](https://github.com/christophehurpeau/nightingale/issues/1438))
+* **nightingale:** escape the text of the record in HTMLFormatter ([#1436](https://github.com/christophehurpeau/nightingale/issues/1436))
+* **nightingale:** format bigint and circular metadata in JSONFormatter ([#1434](https://github.com/christophehurpeau/nightingale/issues/1434))
+* **nightingale:** never fail on the DEBUG variable ([#1439](https://github.com/christophehurpeau/nightingale/issues/1439))
+
 ## [19.0.0](https://github.com/christophehurpeau/nightingale/compare/v18.3.0...v19.0.0) (2026-12-25)
 
 ### ⚠ BREAKING CHANGES
