@@ -1,0 +1,22 @@
+# nightingale
+
+> Logger for browser and node, see [nightingale](packages/nightingale) to get started !
+
+## Others
+
+- [Browser](https://christophehurpeau.github.io/nightingale/guide/browser.md): Log to the browser console with colors, choose the theme and set up the bundler.
+- [Command line tools](https://christophehurpeau.github.io/nightingale/guide/cli.md): Print readable or JSON output from a command line tool with LoggerCLI.
+- [Configuration](https://christophehurpeau.github.io/nightingale/guide/configuration.md): Route logger keys to handlers with configure and addConfig, and enrich records with processors.
+- [Debug filtering](https://christophehurpeau.github.io/nightingale/guide/debug.md): Show all the logs of some loggers without changing the configuration.
+- [Error reporting and Sentry](https://christophehurpeau.github.io/nightingale/guide/errors.md): Log errors, catch unhandled ones, send them to Sentry and read stack traces with source maps.
+- [Getting started](https://christophehurpeau.github.io/nightingale/guide/getting-started.md): Choose the right package and configure logging in a Node.js application or a library.
+- [Handlers and formatters](https://christophehurpeau.github.io/nightingale/guide/handlers.md): Choose a handler, change its format and write your own handler or formatter.
+- [Web requests, Slack and winston](https://christophehurpeau.github.io/nightingale/guide/integrations.md): Add HTTP request information to records, send records to Slack and reuse a winston transport.
+- [Loggers and levels](https://christophehurpeau.github.io/nightingale/guide/loggers.md): Create loggers, choose a level, pass metadata and errors, and use children, context and timing.
+- [React Native and Expo](https://christophehurpeau.github.io/nightingale/guide/react-native.md): Set up logging in a React Native or Expo application, with symbolicated errors and unhandled error logging.
+- [Tests](https://christophehurpeau.github.io/nightingale/guide/testing.md): Show logs in a test run and assert on what the code logs.
+- [Deprecated packages](https://christophehurpeau.github.io/nightingale/reference/deprecated.md): Old packages that only re-export something else, with their replacement.
+- [Levels and types](https://christophehurpeau.github.io/nightingale/reference/levels-and-types.md): The Level enum, the level names and the types of records, handlers and processors.
+- [Logger](https://christophehurpeau.github.io/nightingale/reference/logger.md): Methods of the Logger class and types exported by nightingale-logger.
+- [nightingale](https://christophehurpeau.github.io/nightingale/reference/nightingale.md): Everything exported by the nightingale package, with configuration, handlers, formatters and styles.
+- [Other packages](https://christophehurpeau.github.io/nightingale/reference/packages.md): Exports of the application, Sentry, Slack, winston, web and testing packages.

@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunknightingale_monorepo=self.rspackChunknightingale_monorepo||[]).push([["06"],{Gs(){}}]);

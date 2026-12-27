@@ -1,0 +1,1597 @@
+---
+url: https://christophehurpeau.github.io/nightingale/guide/browser.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Browser
+
+```ts
+import { BrowserConsoleHandler, Level, Logger, configure } from "nightingale";
+
+configure([{ handlers: [new BrowserConsoleHandler(Level.INFO)] }]);
+
+const logger = new Logger("app");
+logger.info("page loaded");
+```
+
+![Browser console with nightingale logs](https://static.hurpeau.com/images/npm/nightingale/log_in_firefox.png)
+
+[`nightingale-app-console`](https://christophehurpeau.github.io/nightingale/guide/getting-started.md#with-the-default-setup) does this setup for you and uses `ConsoleHandler` on Node.js, which suits code that runs on both sides.
+
+Records of level `ERROR` and above use `console.error`, the others `console.log`.
+
+## Bundler
+
+The packages read `process.env.NODE_ENV`, and `nightingale` also reads `process.env.DEBUG` when it is loaded. `nightingale-app-console` reads `process.env.NIGHTINGALE_APP_MIN_LEVEL` and `process.env.NIGHTINGALE_LIB_MIN_LEVEL`. The bundler must replace them, otherwise the page fails with `process is not defined`.
+
+`vite build` replaces them. The Vite dev server replaces only `NODE_ENV` in dependencies, so define the others:
+
+```js
+// vite.config.js
+export default {
+  define: {
+    "process.env.DEBUG": "undefined",
+    // only with nightingale-app-console
+    "process.env.NIGHTINGALE_APP_MIN_LEVEL": "undefined",
+    "process.env.NIGHTINGALE_LIB_MIN_LEVEL": "undefined",
+  },
+};
+```
+
+With webpack, use `DefinePlugin` for the same names.
+
+## Dark theme
+
+The colors are made for a light console. For a dark one, set the theme in the handler:
+
+```ts
+import { BrowserConsoleHandler, Level, configure } from "nightingale";
+
+configure([
+  { handlers: [new BrowserConsoleHandler(Level.INFO, { theme: "dark" })] },
+]);
+```
+
+Without the option, the handler reads `localStorage` when it is created:
+
+```js
+localStorage.setItem("NIGHTINGALE_THEME", "dark");
+```
+
+## Limits
+
+- `logger.inspectValue()` and `logger.inspectVar()` throw outside Node.js.
+- `listenUnhandledErrors()` uses `process.on` and works only on Node.js.
+
+To show debug logs without a new build, see [Debug filtering](https://christophehurpeau.github.io/nightingale/guide/debug.md).
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/guide/cli.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Command line tools
+
+`LoggerCLI` is a logger with its own console handler. It works without `configure`, and ignores it.
+
+```ts
+import { LoggerCLI } from "nightingale";
+
+const logger = new LoggerCLI("build", {
+  json: process.argv.includes("--json"),
+});
+
+const files = await logger.group("compile", async () => {
+  logger.info("compiling");
+  return ["index.js"];
+});
+
+logger.success("done", { count: files.length });
+logger.infoJsonOnly("files", { files });
+logger.separator();
+```
+
+| Option | Effect |
+| - | - |
+| `json` | one JSON object per line, with `key`, `time`, `message`, and the metadata at the top level |
+| `noColor` | text without colors. By default, true when `NO_COLOR` is `1` or `true` |
+| `displayName` | printed in place of the key |
+| `processors` | [processors](https://christophehurpeau.github.io/nightingale/guide/configuration.md#processors) for this logger |
+
+- Colors are kept when the output is piped. Pass `noColor: !process.stdout.isTTY` to remove them.
+- All levels are printed, `debug` and `trace` included.
+- `group` indents the output of the function and returns its result, or a promise of it. With `json`, it only runs the function.
+- `logJsonOnly`, `debugJsonOnly`, `infoJsonOnly`, `noticeJsonOnly` and `warnJsonOnly` log only with `json`, for details that would clutter the text output.
+- `separator` prints an empty line, with `json` too.
+- `child()` and `context()` return a plain `Logger`, which needs `configure`. Create another `LoggerCLI` instead.
+- In JSON, metadata named `key`, `time` or `message` replaces the field of the record.
+
+To give the same output to loggers of the application, use `ConsoleCLIHandler`:
+
+```ts
+import { ConsoleCLIHandler, Level, configure } from "nightingale";
+
+configure([{ handlers: [new ConsoleCLIHandler(Level.INFO, { json: false })] }]);
+```
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/guide/configuration.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Configuration
+
+`configure` takes a list of entries. Each one says which loggers it applies to and what to do with their records.
+
+```ts
+import { ConsoleHandler, Level, Logger, configure } from "nightingale";
+
+configure([
+  // the server logs everything, and nothing below applies to it
+  {
+    key: "app:server",
+    handlers: [new ConsoleHandler(Level.ALL)],
+    stop: true,
+  },
+  // the rest of the application
+  {
+    pattern: /^app(:|$)/,
+    handlers: [new ConsoleHandler(Level.INFO)],
+    stop: true,
+  },
+  // libraries
+  { handlers: [new ConsoleHandler(Level.WARN)] },
+]);
+
+new Logger("app:server").debug("displayed");
+new Logger("app:controllers").debug("not displayed");
+new Logger("mylib").info("not displayed");
+```
+
+## Matching rules
+
+| Field | Applies to |
+| - | - |
+| `key` | this exact key, not its children |
+| `keys` | these exact keys |
+| `pattern` | the keys that match the regular expression |
+| none | all loggers |
+
+`key`, `keys` and `pattern` are exclusive, like `handler` and `handlers`, and `processor` and `processors`. Mixing them throws. To include children, use a pattern such as `/^app(:|$)/`.
+
+Entries are read in order and **their handlers add up**. When two matching entries log to the console, the record is printed twice. `stop: true` ignores the entries after a match, and is what separates "the application" from "everything else".
+
+Handlers run in order. A handler that returns `false` prevents the next ones from receiving the record.
+
+## Add a configuration
+
+`configure` replaces the whole configuration, and prints a warning when there was one. To complete an existing setup, use `addConfig`:
+
+```ts
+import { Level, addConfig } from "nightingale";
+import type { Handler } from "nightingale-types";
+
+declare const reportHandler: Handler;
+
+addConfig({ handlers: [reportHandler] }, true);
+```
+
+The second argument puts the entry first instead of last. Pass `true` for a handler that must see all records: after an entry with `stop: true`, as in `nightingale-app-console` and `nightingale-app-react-native`, a last entry never receives the application logs.
+
+The configuration is global (`globalThis`): several copies of the packages in one process share it. It can change at any time, and the next log call uses it.
+
+## Processors
+
+A processor receives each record before the handlers, with the context of the logger, and can add to it:
+
+```ts
+import { ConsoleHandler, Level, configure } from "nightingale";
+import type { LogRecord, Metadata } from "nightingale-types";
+
+function addRequestId<T extends Metadata>(
+  record: LogRecord<T>,
+  context?: Record<string, unknown>,
+): void {
+  if (context?.requestId) {
+    record.extra = { ...record.extra, requestId: context.requestId };
+  }
+}
+
+configure([
+  { processors: [addRequestId] },
+  { handlers: [new ConsoleHandler(Level.INFO)] },
+]);
+```
+
+Processors change `record.extra`, which every formatter prints. All the processors of the matching entries run, even when they come after the entry that has the handlers. They do not run when no handler takes the record. The return value is ignored: a processor cannot filter.
+
+`nightingale-web-processor` adds the information of an HTTP request: see [Web requests](https://christophehurpeau.github.io/nightingale/guide/integrations.md#web-requests).
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/guide/debug.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Debug filtering
+
+A debug value names loggers. Their minimum level becomes `ALL`, whatever the level given to the console handler.
+
+## In the browser
+
+With `BrowserConsoleHandler`, set the value in `localStorage`, under the lower case key `debug`. It is read at each log call, so there is no need to reload:
+
+```js
+localStorage.setItem("debug", "app:*");
+```
+
+Or in the URL, where the name is case insensitive: `?DEBUG=app:*`. Without quotes, and with `,` not encoded as `%2C`.
+
+When both are set, the values are joined. A regular expression then throws, because it cannot be combined.
+
+## On Node.js
+
+`ConsoleHandler` reads the `DEBUG` environment variable when `nightingale` is loaded. The records below the level given to its constructor are filtered out first, so `DEBUG` has no effect unless you reset `minLevel`:
+
+```ts
+import { ConsoleHandler, Level, configure } from "nightingale";
+
+const consoleHandler = new ConsoleHandler(Level.INFO);
+// let DEBUG decide below INFO
+consoleHandler.minLevel = Level.ALL;
+
+configure([{ handlers: [consoleHandler] }]);
+```
+
+```sh
+DEBUG=app:* node .
+```
+
+Without `DEBUG`, this handler still starts at `INFO`. With `nightingale-app-console`, use [`NIGHTINGALE_APP_MIN_LEVEL`](https://christophehurpeau.github.io/nightingale/guide/getting-started.md#with-the-default-setup) instead.
+
+## Values
+
+| Value | Loggers |
+| - | - |
+| `*` | all |
+| `app` | the key `app` only |
+| `app:*` | all keys that start with `app` |
+| `app,mylib` | `app` and `mylib`, separated by `,` or spaces |
+| `*,-app` | all except `app` |
+| `*,-app:*` | all except the keys that start with `app` |
+| `/^app/` | the keys that match the regular expression |
+
+- `app:*` also matches `application`: it compares the start of the key, without the `:`.
+- `*` has a meaning only alone or in a final `:*`. `app*` matches nothing else than the key `app*`.
+- A regular expression has no flags and must be the whole value.
+- An invalid value throws. On Node.js, that includes a value meant for another tool, such as `DEBUG=express.*`: importing `nightingale` fails.
+
+## In your own handler
+
+`createFindDebugLevel` parses a value and returns a function that gives the minimum level for a key:
+
+```ts
+import { Level, createFindDebugLevel } from "nightingale";
+import type { Handler } from "nightingale-types";
+
+const findDebugLevel = createFindDebugLevel(process.env.DEBUG);
+
+export const handler: Handler = {
+  minLevel: Level.ALL,
+  isHandling: (level, key) => level >= findDebugLevel(Level.WARN, key),
+  handle: (record) => {
+    console.log(record.message);
+  },
+};
+```
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/guide/errors.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Error reporting and Sentry
+
+Log an error with the `error` metadata key, or as the message:
+
+```ts
+import { Logger } from "nightingale";
+
+const logger = new Logger("app");
+
+try {
+  JSON.parse("{");
+} catch (error) {
+  logger.error("invalid payload", { error });
+}
+```
+
+## Unhandled errors
+
+On Node.js:
+
+```ts
+import { Logger, listenUnhandledErrors } from "nightingale";
+
+listenUnhandledErrors(new Logger("app"));
+```
+
+It logs `uncaughtException` and `unhandledRejection` with the metadata `unhandled: true`. Without an argument it uses its own logger, `nightingale:listenUnhandledErrors`.
+
+Node.js no longer exits on these errors once they have a listener: **the process continues** after an uncaught exception. To stop it, add your own listener:
+
+```ts
+import { Logger, listenUnhandledErrors } from "nightingale";
+
+listenUnhandledErrors(new Logger("app"));
+
+process.on("uncaughtException", () => {
+  process.exit(1);
+});
+```
+
+`nightingale-app-console` calls `listenUnhandledErrors` when it is imported on Node.js. In React Native, use [`listenReactNativeUnhandledErrors`](https://christophehurpeau.github.io/nightingale/guide/react-native.md#unhandled-errors).
+
+## Sentry
+
+```sh
+npm install nightingale nightingale-sentry @sentry/node
+```
+
+```ts
+import * as Sentry from "@sentry/node";
+import { ConsoleHandler, Level, configure } from "nightingale";
+import { SentryHandler } from "nightingale-sentry";
+
+Sentry.init({ dsn: process.env.SENTRY_DSN });
+
+configure([
+  {
+    handlers: [
+      new ConsoleHandler(Level.INFO),
+      new SentryHandler(Sentry, Level.ERROR),
+    ],
+  },
+]);
+```
+
+Any Sentry SDK works: `@sentry/browser`, `@sentry/react`, `@sentry/react-native`. The handler uses the instance you pass, and needs `@sentry/core` 10.57 or later. To keep the bundle small, pass only the methods it requires:
+
+```ts
+import { addBreadcrumb, captureException, captureMessage } from "@sentry/node";
+import { Level } from "nightingale";
+import { SentryHandler } from "nightingale-sentry";
+
+export const sentryHandler = new SentryHandler(
+  { addBreadcrumb, captureException, captureMessage },
+  Level.ERROR,
+);
+```
+
+### What is sent
+
+By default, a record is sent when it has `metadata.error` and not `metadata.unhandled: true`:
+
+- `logger.error("payment failed")` sends **nothing**: there is no error in it.
+- `logger.info("retrying", { error })` is sent when the minimum level of the handler is `INFO`.
+- The errors logged by `listenUnhandledErrors` are not sent, because the Sentry SDK captures them itself.
+
+The event has a `loggerKey` tag. The message, the other metadata and `extra` go to the extra data. The context is not sent.
+
+### Options
+
+```ts
+import * as Sentry from "@sentry/node";
+import { Level } from "nightingale";
+import { SentryHandler } from "nightingale-sentry";
+
+export const sentryHandler = new SentryHandler(Sentry, Level.INFO, {
+  // also report errors logged without an Error object
+  shouldSendAsException: (record) =>
+    record.level >= Level.ERROR && record.metadata?.unhandled !== true,
+  // the rest becomes breadcrumbs
+  shouldSendAsBreadcrumb: () => true,
+  getBreadcrumbCategory: (record) => record.key,
+  getUser: ({ context }) =>
+    typeof context?.userId === "string" ? { id: context.userId } : undefined,
+  getTags: ({ level }) => ({ logLevel: String(level) }),
+});
+```
+
+`shouldSendAsBreadcrumb` is called only for the records that are not sent as exceptions. `getBreadcrumbType` sets the type of the breadcrumb. When `shouldSendAsException` accepts a record without an error, its message is sent as the exception.
+
+The minimum level of the handler also applies to breadcrumbs, so lower it to `INFO` to get some.
+
+### With a default setup
+
+After `nightingale-app-console` or `nightingale-app-react-native`, add the handler first. The entry of the application has `stop: true`, so a last entry would miss its logs:
+
+```ts
+import * as Sentry from "@sentry/node";
+import { Level, addConfig, appLogger } from "nightingale-app-console";
+import { SentryHandler } from "nightingale-sentry";
+
+addConfig({ handlers: [new SentryHandler(Sentry, Level.ERROR)] }, true);
+
+appLogger.info("ready");
+```
+
+## Readable stack traces
+
+- Node.js: run with `node --enable-source-maps`.
+- Browser, in development: generate source maps, for example with the [`devtool`](https://webpack.js.org/configuration/devtool/) option of webpack.
+- Browser, in production: upload the source maps to Sentry when you build, and do not publish them (`hidden-source-map` in webpack).
+- React Native: errors are symbolicated in development. In production, [upload the source maps to Sentry](https://docs.expo.dev/guides/using-sentry/).
+
+![Error in a terminal with source maps](https://static.hurpeau.com/images/npm/nightingale/screenshot-errors-with-source-maps.png)
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/guide/getting-started.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Getting started
+
+The packages are ESM only. On Node.js they need `^24.24.0 || >=26.15.0`.
+
+| You write | Install |
+| - | - |
+| an application, with your own setup | `nightingale` |
+| an application, with defaults | `nightingale-app-console` |
+| a React Native or Expo application | [`nightingale-app-react-native`](https://christophehurpeau.github.io/nightingale/guide/react-native.md) |
+| a library | `nightingale-logger` |
+
+## In an application
+
+Put the configuration in its own module:
+
+```ts
+// configure-logger.ts
+import { ConsoleHandler, Level, configure } from "nightingale";
+
+configure([
+  {
+    pattern: /^app(:|$)/,
+    handlers: [new ConsoleHandler(Level.DEBUG)],
+    stop: true,
+  },
+  { handlers: [new ConsoleHandler(Level.INFO)] },
+]);
+```
+
+Import it first in the entry point, before any module that logs while loading:
+
+```js
+import "./configure-logger.ts";
+import "./server.ts";
+```
+
+A `Logger` can be created before `configure()` runs: handlers are looked up at each log call. A record logged before is lost, except above `ERROR`, where `[nightingale] no logger for > error level.` is printed with its key and message.
+
+See [Configuration](https://christophehurpeau.github.io/nightingale/guide/configuration.md) for the matching rules.
+
+### Output on Node.js
+
+`ConsoleHandler` prints colored text when `stdout` is a terminal and one JSON object per line otherwise. Set `NIGHTINGALE_CONSOLE_FORMATTER=ansi` to keep the text format, for example in CI. Records of level `ERROR` and above go to `stderr`, the others to `stdout`.
+
+The JSON output does not contain the [context](https://christophehurpeau.github.io/nightingale/guide/loggers.md#context). It cannot represent a `bigint` or a circular reference: the log call then throws a `TypeError`.
+
+## With the default setup
+
+`nightingale-app-console` configures the console for Node.js and browsers, and exports a logger with the key `app`:
+
+```sh
+npm install nightingale-app-console
+```
+
+```ts
+import { appLogger } from "nightingale-app-console";
+
+appLogger.info("hello");
+
+const logger = appLogger.child("services:mail");
+logger.debug("started");
+```
+
+| Loggers | Minimum level | Environment variable |
+| - | - | - |
+| `app` and its children | `DEBUG`, or `INFO` when `NODE_ENV=production` | `NIGHTINGALE_APP_MIN_LEVEL` |
+| all others | `INFO` | `NIGHTINGALE_LIB_MIN_LEVEL` |
+
+The variables take the [number of a level](https://christophehurpeau.github.io/nightingale/guide/loggers.md#levels), not its name. A value that is not a number silences the loggers.
+
+```sh
+NIGHTINGALE_APP_MIN_LEVEL=0 node .
+```
+
+On Node.js, importing the package also sets `Error.stackTraceLimit` to `Infinity` and calls `listenUnhandledErrors(appLogger)`: **an uncaught exception is logged and the process continues**. See [Unhandled errors](https://christophehurpeau.github.io/nightingale/guide/errors.md#unhandled-errors).
+
+Import `appLogger` (or its alias `logger`) and use it. The package is marked as free of side effects, so a bundler drops the default setup when you write only `import "nightingale-app-console"` or import only `addConfig`.
+
+To add a handler to this setup, use [`addConfig`](https://christophehurpeau.github.io/nightingale/guide/configuration.md#add-a-configuration).
+
+## In a library
+
+Depend on `nightingale-logger` only, and leave the configuration to the application:
+
+```sh
+npm install nightingale-logger
+```
+
+```ts
+import { Logger } from "nightingale-logger";
+
+const logger = new Logger("mylib");
+
+logger.info("cache warmed", { entries: 120 });
+```
+
+Use the package name as the key, so that the application can target it. Nothing is printed until the application configures a handler.
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/guide/handlers.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Handlers and formatters
+
+A handler receives records from its minimum level and does something with them. A formatter turns a record into text.
+
+## Handlers
+
+| Handler | Package | Output |
+| - | - | - |
+| `ConsoleHandler` | `nightingale` | `stdout` and `stderr`: ANSI colors or JSON |
+| [`BrowserConsoleHandler`](https://christophehurpeau.github.io/nightingale/guide/browser.md) | `nightingale` | browser console, with colors |
+| [`ConsoleCLIHandler`](https://christophehurpeau.github.io/nightingale/guide/cli.md) | `nightingale` | console of a command line tool |
+| [`StringHandler`](https://christophehurpeau.github.io/nightingale/guide/testing.md) | `nightingale` | a string, for tests |
+| [`ReactNativeConsoleHandler`](https://christophehurpeau.github.io/nightingale/guide/react-native.md) | `nightingale-app-react-native` | React Native console |
+| [`SentryHandler`](https://christophehurpeau.github.io/nightingale/guide/errors.md#sentry) | `nightingale-sentry` | Sentry |
+| [`SlackHandler`](https://christophehurpeau.github.io/nightingale/guide/integrations.md#slack) | `nightingale-slack` | a Slack webhook |
+| [`WinstonAdapterHandler`](https://christophehurpeau.github.io/nightingale/guide/integrations.md#winston-transports) | `nightingale-winston-adapter` | a winston transport |
+
+They take the minimum level in their constructor.
+
+## Change the format
+
+```ts
+import { ConsoleHandler, JSONFormatter, Level, configure } from "nightingale";
+
+configure([
+  {
+    handlers: [
+      new ConsoleHandler(Level.INFO, { formatter: JSONFormatter.format }),
+    ],
+  },
+]);
+```
+
+| Formatter | Result |
+| - | - |
+| `RawFormatter` | text without style |
+| `ANSIFormatter` | text with ANSI colors |
+| `MarkdownFormatter` | text with Slack style marks: `*bold*`, `_italic_`, `~strikethrough~` |
+| `HTMLFormatter` | text with `<span style="...">` |
+| `JSONFormatter` | JSON with `key`, `level` (a number), `datetime`, `message`, `metadata` and `extra` |
+| `BrowserConsoleFormatter` | arguments of `console.log`, with `%c` marks |
+
+- `HTMLFormatter` does not escape the message or the values. Escape them before showing the result in a page.
+- `JSONFormatter` leaves out the context, writes an `Error` as its message and stack, and throws on a `bigint` or a circular reference.
+- `ANSIFormatter` and `HTMLFormatter` throw on a style they do not know. `italic` and `strikethrough` are unknown to `ANSIFormatter`.
+
+`format(record)` returns an array whose first item is the text. Only `BrowserConsoleFormatter` adds items.
+
+## Change the colors of values
+
+`formatStyles` maps a type of value to its styles, for all text formatters. Change it when the application starts:
+
+```ts
+import { formatStyles } from "nightingale";
+
+formatStyles.bigint = ["green", "bold"];
+formatStyles.number = ["green"];
+```
+
+## Write a handler
+
+```ts
+import { JSONFormatter, Level, configure } from "nightingale";
+import type { Handler, LogRecord, Metadata } from "nightingale-types";
+
+class HttpHandler implements Handler {
+  readonly minLevel: Level;
+
+  constructor(minLevel: Level) {
+    this.minLevel = minLevel;
+  }
+
+  handle<T extends Metadata>(record: LogRecord<T>): void {
+    fetch("https://logs.example.com", {
+      method: "POST",
+      body: JSONFormatter.format(record)[0],
+    }).catch((error: unknown) => {
+      console.error(error);
+    });
+  }
+}
+
+configure([{ handlers: [new HttpHandler(Level.ERROR)] }]);
+```
+
+- A record below `minLevel` never reaches the handler. Add `isHandling(level, key)` to filter further.
+- `handle` is synchronous. An error it throws goes through the log call to the code that logs, so catch errors.
+- Return `false` to stop the handlers that follow.
+- To log to a file, write a handler with `RawFormatter` or `JSONFormatter`.
+
+## Write a formatter
+
+`formatRecordToString` builds the usual line and calls your function for each part that has a style:
+
+```ts
+import { ConsoleHandler, Level, formatRecordToString } from "nightingale";
+import type { NightingaleFormatter } from "nightingale";
+
+const upperCaseFormatter: NightingaleFormatter = {
+  format: (record) =>
+    formatRecordToString(record, (styles, value) =>
+      styles?.includes("bold") ? value.toUpperCase() : value,
+    ),
+};
+
+export const handler = new ConsoleHandler(Level.INFO, {
+  formatter: upperCaseFormatter.format,
+});
+```
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/guide/integrations.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Web requests, Slack and winston
+
+## Web requests
+
+`nightingale-web-processor` adds the request to each record logged with a `request` context:
+
+```sh
+npm install nightingale nightingale-web-processor
+```
+
+```ts
+import { createServer } from "node:http";
+import { ConsoleHandler, Level, Logger, configure } from "nightingale";
+import webProcessor from "nightingale-web-processor";
+
+configure([
+  {
+    processors: [webProcessor],
+    handlers: [new ConsoleHandler(Level.INFO)],
+  },
+]);
+
+const appLogger = new Logger("app");
+
+createServer((request, response) => {
+  const logger = appLogger.context({ request });
+  logger.info("request received");
+  response.end("ok");
+}).listen(3000);
+```
+
+`url`, `method`, `server` (the `Host` header) and `ip` are added to `extra`. `ip` is the `x-forwarded-for` header when there is one: a client can forge it unless your proxy sets it.
+
+`request` must be the Node.js `IncomingMessage`. With Koa, that is `ctx.req`:
+
+```js
+app.use((ctx, next) => {
+  ctx.logger = appLogger.context({ request: ctx.req });
+  return next();
+});
+```
+
+## Slack
+
+`nightingale-slack` posts each record to an [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/). It runs on Node.js only.
+
+```sh
+npm install nightingale nightingale-slack
+```
+
+```ts
+import { ConsoleHandler, Level, configure } from "nightingale";
+import type { Handler } from "nightingale-types";
+import { SlackHandler } from "nightingale-slack";
+
+const handlers: Handler[] = [new ConsoleHandler(Level.INFO)];
+
+if (process.env.SLACK_WEBHOOK_URL) {
+  handlers.push(
+    new SlackHandler(
+      {
+        webhookUrl: process.env.SLACK_WEBHOOK_URL,
+        username: "app",
+        iconEmoji: ":bird:",
+      },
+      Level.ERROR,
+    ),
+  );
+}
+
+configure([{ handlers }]);
+```
+
+`channel` and `iconUrl` are the other options. The message contains the metadata, `extra` and the context, so check what you log before you send it to a channel.
+
+There is one request per record, without batching or retry. A network failure is printed with `console.error`, a refusal by Slack is ignored. A process that calls `process.exit()` just after logging can lose the message.
+
+## Winston transports
+
+`nightingale-winston-adapter` sends records to a transport with the winston 2 signature, `log(level, message, metadata, callback)`. The transports of winston 3 have another signature, `log(info, callback)`, and need a wrapper.
+
+```sh
+npm install nightingale nightingale-winston-adapter
+```
+
+```ts
+import { Level, configure } from "nightingale";
+import { WinstonAdapterHandler } from "nightingale-winston-adapter";
+import type { WinstonTransportType } from "nightingale-winston-adapter";
+
+declare const transport: WinstonTransportType;
+
+configure([{ handlers: [new WinstonAdapterHandler(transport, Level.INFO)] }]);
+```
+
+`level` is the number of the level. The metadata given to the transport is `{ level_name, key, metadata, extra, context }`, where `level_name` is a lower case name such as `"warn"`. An error passed to the callback is printed with `console.warn`.
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/guide/loggers.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Loggers and levels
+
+## Create a logger
+
+```ts
+import { Logger } from "nightingale";
+
+const logger = new Logger("app:mail");
+const named = new Logger("app:mail", "Mail");
+```
+
+The key selects the [configuration](https://christophehurpeau.github.io/nightingale/guide/configuration.md). Separate its parts with `:`. A key that contains `.` throws, except when `NODE_ENV` is `production`. The optional second argument is printed in place of the key.
+
+## Levels
+
+| Level | Number | Method | Use |
+| - | - | - | - |
+| `ALL` | 0 | | minimum level of a handler that takes everything |
+| `TRACE` | 10 | `trace` | trace information |
+| `DEBUG` | 100 | `debug` | detailed debug information |
+| `INFO` | 200 | `info`, `log` | interesting events |
+| `NOTICE` | 250 | `notice` | normal but significant events |
+| `WARN` | 300 | `warn` | exceptional events that are not errors |
+| `ERROR` | 400 | `error` | runtime errors to monitor |
+| `CRITICAL` | 500 | `critical` | a component is unavailable |
+| `FATAL` | 550 | `fatal`, `alert` | action must be taken immediately |
+| `EMERGENCY` | 600 | `log(message, metadata, Level.EMERGENCY)` | the system is unusable |
+
+`WARNING` is an alias of `WARN`, `ALERT` an alias of `FATAL`.
+
+Logging at `FATAL` does not stop the process.
+
+## Message, metadata and errors
+
+```ts
+import { Logger } from "nightingale";
+
+const logger = new Logger("app");
+
+logger.info("order created", { orderId: 12, total: 30 });
+
+try {
+  JSON.parse("{");
+} catch (error) {
+  logger.error("invalid payload", { error });
+}
+
+logger.error(new Error("connection lost"), { host: "db1" });
+```
+
+Keep the message constant and put the variable parts in the metadata. Put an error in the `error` key: this is where the [Sentry handler](https://christophehurpeau.github.io/nightingale/guide/errors.md#sentry) and the React Native handler look for it. An error passed as the message is copied there, and the message becomes `Error: connection lost`.
+
+A value typed with an `interface` is rejected as metadata by TypeScript. Wrap or spread it: `{ order }` or `{ ...order }`.
+
+The third argument styles metadata values in colored outputs:
+
+```ts
+import { Logger } from "nightingale";
+
+const logger = new Logger("app");
+
+logger.success("listening", { port: 3000 }, { port: ["yellow", "bold"] });
+```
+
+`success` and `fail` log at `INFO` with a `✔` or `✖` symbol. `debugSuccess` and `debugFail` do the same at `DEBUG`.
+
+## Children
+
+```ts
+import { Logger } from "nightingale";
+
+const appLogger = new Logger("app");
+const mailLogger = appLogger.child("mail", "Mail");
+
+mailLogger.info("sent"); // key: app:mail
+```
+
+A child shares only the key prefix. It does not inherit the context or the display name.
+
+## Context
+
+Context is attached to every record of a logger, for example to follow a request:
+
+```ts
+import { Logger } from "nightingale";
+
+const logger = new Logger("app:orders");
+
+export function createOrder(userId: string): void {
+  const orderLogger = logger.context({ userId });
+
+  orderLogger.info("starting");
+  orderLogger.extendsContext({ step: "payment" });
+  orderLogger.info("paying");
+}
+```
+
+- `context()` returns a new `Logger` with the same key. It replaces the context of the original logger instead of merging it, and drops the display name.
+- `setContext()` changes the logger itself, `getContextObject()` reads its context.
+- `extendsContext()` mutates the context object, and throws when no context was set.
+
+To use another context for one record, pass a `context` key in the metadata. It replaces the context of the logger, and is removed from the object you passed, so do not reuse or freeze that object:
+
+```ts
+import { Logger } from "nightingale";
+
+const logger = new Logger("app");
+
+logger.info("something happened", { orderId: 12, context: { userId: "u1" } });
+```
+
+Text formatters print the context. `JSONFormatter`, used by `ConsoleHandler` outside a terminal, does not: copy what you need with a [processor](https://christophehurpeau.github.io/nightingale/guide/configuration.md#processors).
+
+## Time an operation
+
+```ts
+import { Logger } from "nightingale";
+
+const logger = new Logger("app");
+
+const start = logger.time("importing");
+// do the import
+logger.timeEnd(start, "imported", { rows: 200 });
+```
+
+`time` returns a timestamp to pass to `timeEnd`, and logs only when it receives a message. `timeEnd` adds `readableTime` (`"1s and 250ms"`) and `timeMs` to the metadata. Both log at `DEBUG`: use `infoTime`, `infoTimeEnd` or `infoSuccessTimeEnd` for `INFO`.
+
+## Trace a function
+
+```ts
+import { Logger } from "nightingale";
+
+const logger = new Logger("app");
+
+function refresh(): void {
+  logger.wrap(refresh, { source: "cron" }, () => {
+    // do the work
+  });
+}
+```
+
+`wrap` logs `enter` and `exit` at `TRACE`, with the name of the function. The callback is synchronous: its result is not returned, a promise is not awaited, and `exit` is not logged when it throws. For other cases, call `enter` and `exit` yourself.
+
+TypeScript accepts only functions whose parameters are absent or `unknown`.
+
+## Inspect a value
+
+```ts
+import { Logger } from "nightingale";
+
+const logger = new Logger("app");
+
+logger.inspectValue({ a: { b: 1 } });
+logger.inspectVar("config", { port: 3000 });
+```
+
+They log the result of `util.inspect` at `DEBUG`. They work only on Node.js, and the value is inspected even when no handler takes the record.
+
+## Extend Logger
+
+```ts
+import { Logger } from "nightingale";
+
+class AuditLogger extends Logger {
+  login(userId: string): void {
+    this.info("login", { userId });
+  }
+}
+
+const logger = new AuditLogger("app:audit");
+logger.login("u1");
+```
+
+`child()` and `context()` return a plain `Logger`, not an instance of the subclass.
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/guide/react-native.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# React Native and Expo
+
+```sh
+npm install nightingale-app-react-native
+```
+
+```ts
+import { appLogger } from "nightingale-app-react-native";
+
+appLogger.info("hello");
+
+const logger = appLogger.child("services:mail");
+logger.debug("started");
+```
+
+Importing the package configures logging:
+
+| Loggers | Development | `NODE_ENV=production` |
+| - | - | - |
+| `app` and its children | `DEBUG` | no handler |
+| all others | `INFO` | no handler |
+
+In production, nothing is logged until you add a handler, for example [Sentry](https://christophehurpeau.github.io/nightingale/guide/errors.md#sentry).
+
+On Android and iOS, the stack of `metadata.error` is symbolicated before the record is printed. That is asynchronous, so an error can appear after records logged later.
+
+## Change the levels
+
+Call `configure` in place of the default setup. `ReactNativeConsoleHandlerForPlatform` is `BrowserConsoleHandler` on the web and `ReactNativeConsoleHandler` elsewhere.
+
+```ts
+import {
+  Level,
+  ReactNativeConsoleHandlerForPlatform,
+  configure,
+} from "nightingale-app-react-native";
+
+configure([
+  { handlers: [new ReactNativeConsoleHandlerForPlatform(Level.WARN)] },
+]);
+```
+
+`configure` then prints `nightingale: warning: config overridden`, because it replaces the default setup.
+
+## Unhandled errors
+
+```ts
+import {
+  appLogger,
+  listenReactNativeUnhandledErrors,
+} from "nightingale-app-react-native";
+import { Platform } from "react-native";
+
+if (Platform.OS !== "web") {
+  listenReactNativeUnhandledErrors(appLogger);
+}
+```
+
+It logs unhandled promise rejections as `error`, and uncaught errors as `fatal` when React Native reports them as fatal, `error` otherwise. The global handler that was set before is still called.
+
+It needs the Hermes engine and throws `Only Hermes is supported.` without it, which includes the web.
+
+`logger.inspectValue()` and `logger.inspectVar()` throw on React Native.
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/guide/testing.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Tests
+
+Without configuration, tested code logs nothing, except records above `ERROR`.
+
+## Show logs
+
+```sh
+npm install --save-dev nightingale-unit-testing
+```
+
+Import it in the setup file of the test runner (`setupFiles` in Vitest and Jest):
+
+```ts
+import "nightingale-unit-testing";
+```
+
+| Loggers | Minimum level | Environment variable |
+| - | - | - |
+| `testLogger` and its children | `DEBUG`, or `INFO` when `NODE_ENV=production` | `NIGHTINGALE_TEST_MIN_LEVEL` |
+| all others | `INFO` | `NIGHTINGALE_LIB_MIN_LEVEL` |
+
+```sh
+# everything, in the text format
+NIGHTINGALE_LIB_MIN_LEVEL=0 NIGHTINGALE_CONSOLE_FORMATTER=ansi npm test
+# errors only
+NIGHTINGALE_LIB_MIN_LEVEL=400 npm test
+```
+
+The variables take the [number of a level](https://christophehurpeau.github.io/nightingale/guide/loggers.md#levels).
+
+To print something from a test:
+
+```ts
+import { testLogger } from "nightingale-unit-testing";
+
+testLogger.inspectValue({ hello: "world" });
+```
+
+The package runs on Node.js only.
+
+## Assert on logs
+
+`StringHandler` keeps the records as text, one per line, in `string`:
+
+```ts
+import { Level, Logger, StringHandler, configure } from "nightingale";
+import { expect, test } from "vitest";
+
+test("logs the order", () => {
+  const stringHandler = new StringHandler(Level.INFO);
+  configure([{ handlers: [stringHandler] }]);
+
+  new Logger("app").info("order created", { orderId: 12 });
+
+  expect(stringHandler.string).toContain("→ order created { orderId: 12 }");
+});
+```
+
+Each line starts with the key and the time, so use `toContain` rather than an exact match. The string cannot be reset: create a handler in each test. `configure` prints a warning from the second call.
+
+Spying on `console.log` does not work with `ConsoleHandler` on Node.js, which writes to `process.stdout`. It works with `LoggerCLI` in text mode.
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/index.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# nightingale
+
+A logger for Node.js, browsers and React Native. Code logs through a `Logger` identified by a key. The application decides, in one place, which keys go to which handlers. A library can therefore log without choosing an output, and stays silent until the application configures one.
+
+```sh
+npm install nightingale
+```
+
+```ts
+import { ConsoleHandler, Level, Logger, configure } from "nightingale";
+
+configure([{ handlers: [new ConsoleHandler(Level.INFO)] }]);
+
+const logger = new Logger("app");
+
+logger.info("server started", { port: 3000 });
+logger.error(new Error("connection lost"));
+```
+
+In a terminal:
+
+```txt
+app 10:57:49 → server started { port: 3_000 }
+app 10:57:49 ✖ Error: connection lost {
+  error: Error: connection lost
+    at ...,
+}
+```
+
+When the output is not a terminal, the same calls print one JSON object per line.
+
+## Where to go
+
+- [Getting started](https://christophehurpeau.github.io/nightingale/guide/getting-started.md): choose the package for an application or a library.
+- [Loggers and levels](https://christophehurpeau.github.io/nightingale/guide/loggers.md): log methods, children, context, timing.
+- [Configuration](https://christophehurpeau.github.io/nightingale/guide/configuration.md): route keys to handlers, add processors.
+- [Error reporting and Sentry](https://christophehurpeau.github.io/nightingale/guide/errors.md)
+- [Logger reference](https://christophehurpeau.github.io/nightingale/reference/logger.md)
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/reference/deprecated.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Deprecated packages
+
+These packages only re-export something else. Import the replacement from `nightingale`, unless the table names another package.
+
+| Package | Replacement |
+| - | - |
+| `nightingale-browser-console` | `BrowserConsoleHandler` |
+| `nightingale-browser-console-formatter` | `new BrowserConsoleFormatter(theme)`, then its `format` method |
+| `nightingale-console` | `ConsoleHandler` |
+| `nightingale-debug` | `createFindDebugLevel` |
+| `nightingale-formatter` | the same names: `formatObject`, `formatRecordToString`, `levelToStyles`... |
+| `nightingale-html-formatter` | `HTMLFormatter` |
+| `nightingale-json-formatter` | `JSONFormatter` |
+| `nightingale-markdown-formatter` | `MarkdownFormatter` |
+| `nightingale-raw-formatter` | `RawFormatter` |
+| `nightingale-react-native-console` | `ReactNativeConsoleHandler` from `nightingale-app-react-native` |
+| `nightingale-string` | `StringHandler` |
+
+Two packages are not deprecated but are aliases too, without types. Prefer the export of `nightingale`:
+
+| Package | Same as |
+| - | - |
+| `nightingale-ansi-formatter` | `ANSIFormatter.format` |
+| `nightingale-console-output` | `consoleOutput` |
+
+The default export of the other formatter packages is the function itself: replace `ansiFormatter(record)` with `ANSIFormatter.format(record)`.
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/reference/levels-and-types.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Levels and types
+
+## Level
+
+`Level` is an enum defined in `nightingale-levels`. `nightingale`, `nightingale-logger` and `nightingale-types` export it too, so an application rarely needs the package itself.
+
+| Name | Value |
+| - | - |
+| `ALL` | 0 |
+| `TRACE` | 10 |
+| `DEBUG` | 100 |
+| `INFO` | 200 |
+| `NOTICE` | 250 |
+| `WARN`, `WARNING` | 300 |
+| `ERROR` | 400 |
+| `CRITICAL` | 500 |
+| `FATAL`, `ALERT` | 550 |
+| `EMERGENCY` | 600 |
+
+`ALL` is a minimum level for a handler, not a level to log with. [Loggers and levels](https://christophehurpeau.github.io/nightingale/guide/loggers.md#levels) says when to use the others.
+
+## nightingale-level-names
+
+A `Map` of the lower case names by level. Its default export is the only one:
+
+```ts
+import levelNames from "nightingale-level-names";
+import { Level } from "nightingale-levels";
+
+levelNames.get(Level.WARN); // "warn"
+levelNames.get(Level.ALL); // undefined
+```
+
+`FATAL` and `ALERT` give `"fatal"`.
+
+## nightingale-types
+
+`nightingale` does not export these types: install `nightingale-types` to write a handler or a processor.
+
+| Type | Description |
+| - | - |
+| `LogRecord<T>` | a record, detailed below |
+| `Metadata` | an object with string keys and an optional `context` |
+| `Styles` | a list of [styles](https://christophehurpeau.github.io/nightingale/reference/nightingale.md#styles), or `undefined` |
+| `MetadataStyles<T>` | styles by metadata key |
+| `Handler` | `minLevel`, `handle` and an optional `isHandling` |
+| `Handle` | `(record) => void \| false`. `false` stops the next handlers |
+| `IsHandling` | `(level, key) => boolean` |
+| `Processor` | `(record, context?) => void` |
+
+`nightingale-types` also exports `Level`.
+
+### LogRecord
+
+| Field | Description |
+| - | - |
+| `level` | number of the level |
+| `key` | key of the logger |
+| `displayName` | display name of the logger, if any |
+| `datetime` | `Date` of the call |
+| `message` | the message, or `Name: message` for an error |
+| `metadata` | metadata of the call, without `context` |
+| `context` | context of the call or of the logger |
+| `extra` | object for the processors, empty at first |
+| `symbol`, `styles`, `metadataStyles` | presentation, for the formatters |
+
+`Handler` and `Processor` declare the record as `Readonly`. To write a processor that assigns a field, declare its parameter as `LogRecord<T>`, as in [Processors](https://christophehurpeau.github.io/nightingale/guide/configuration.md#processors).
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/reference/logger.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Logger
+
+Exported by `nightingale-logger`, `nightingale` and `nightingale-unit-testing`. See [Loggers and levels](https://christophehurpeau.github.io/nightingale/guide/loggers.md) for usage.
+
+```ts
+import { Logger } from "nightingale-logger";
+
+const logger = new Logger("app:mail", "Mail");
+
+logger.key; // "app:mail"
+logger.displayName; // "Mail"
+```
+
+## Log methods
+
+They take `(messageOrError, metadata?, metadataStyles?)`, where `metadataStyles` maps metadata keys to a list of [styles](https://christophehurpeau.github.io/nightingale/reference/nightingale.md#styles).
+
+| Method | Level | Style |
+| - | - | - |
+| `trace` | `TRACE` | |
+| `debug` | `DEBUG` | |
+| `debugSuccess` | `DEBUG` | `✔`, green |
+| `debugFail` | `DEBUG` | `✖`, red |
+| `info` | `INFO` | |
+| `infoSuccess`, `success` | `INFO` | `✔`, green and bold |
+| `infoFail`, `fail` | `INFO` | `✖`, red and bold |
+| `notice` | `NOTICE` | |
+| `warn` | `WARN` | |
+| `error` | `ERROR` | |
+| `critical` | `CRITICAL` | |
+| `fatal`, `alert` | `FATAL` | |
+
+`infoSuccess`, `success` and `debugSuccess` take a string only, not an `Error`.
+
+### log
+
+`log(messageOrError, metadata?, level = Level.INFO, options?)` is the method behind the others. `options` has the type `Options`: `symbol`, `styles` and `metadataStyles`.
+
+```ts
+import { Level, Logger } from "nightingale-logger";
+
+const logger = new Logger("app");
+
+logger.log("deployed", { version: "1.2.0" }, Level.NOTICE, {
+  symbol: "★",
+  styles: ["cyan", "bold"],
+  metadataStyles: { version: ["bold"] },
+});
+```
+
+### addRecord
+
+`addRecord(record)` sends a complete `LogRecord` to the processors and handlers of the logger. Use it to forward records that come from elsewhere.
+
+## Children and context
+
+| Method | Effect |
+| - | - |
+| `child(suffix, displayName?)` | new `Logger` with the key `<key>:<suffix>`, without context |
+| `context(context)` | new `Logger` with the same key and this context |
+| `setContext(context)` | replaces the context of this logger |
+| `extendsContext(context)` | adds to the context object of this logger, throws if there is none |
+| `getContextObject()` | the context, or `undefined` |
+
+## Timing
+
+| Method | Effect |
+| - | - |
+| `time(message?, metadata?, metadataStyles?, level = DEBUG)` | logs `message` if there is one, returns the current timestamp |
+| `infoTime(message?, metadata?, metadataStyles?)` | the same at `INFO` |
+| `timeEnd(start, message, metadata?, metadataStyles?, level = DEBUG, options?)` | logs `message` with the metadata `readableTime` and `timeMs` |
+| `infoTimeEnd(start, message, metadata?, metadataStyles?)` | the same at `INFO` |
+| `infoSuccessTimeEnd(start, message, metadata?, metadataStyles?)` | the same, with the style of `success` |
+
+## Tracing and inspection
+
+| Method | Effect |
+| - | - |
+| `enter(fn, metadata?, metadataStyles?)` | logs `enter` at `TRACE` with the metadata `functionName` |
+| `exit(fn, metadata?, metadataStyles?)` | logs `exit` at `TRACE` with the metadata `functionName` |
+| `wrap(fn, metadata?, metadataStyles?, callback)` | `enter`, runs the synchronous callback, `exit` |
+| `inspectValue(value, metadata?, metadataStyles?)` | logs `util.inspect(value)` at `DEBUG`. Node.js only, throws elsewhere |
+| `inspectVar(name, value, metadata?, metadataStyles?)` | logs `name = util.inspect(value)` at `DEBUG`. Node.js only, throws elsewhere |
+
+## Types
+
+`nightingale-logger` exports these types, and `Level`. The types of records and handlers are in [`nightingale-types`](https://christophehurpeau.github.io/nightingale/reference/levels-and-types.md#nightingale-types).
+
+| Type | Description |
+| - | - |
+| `Config` | an entry of [`configure`](https://christophehurpeau.github.io/nightingale/reference/nightingale.md#configure) |
+| `ComputedConfigForKey` | `{ handlers, processors }`, what applies to a key |
+| `Options` | the last argument of `log` and `timeEnd`: `symbol`, `styles`, `metadataStyles` |
+| `ExtendedTimeMetadata` | metadata added by `timeEnd`: `readableTime`, `timeMs` |
+| `ExtendedFunctionNameMetadata` | metadata added by `enter` and `exit`: `functionName` |
+
+A subclass can override the protected method `getHandlersAndProcessors(level)` to use its own handlers in place of the global configuration. It receives the level of the record and must do the filtering:
+
+```ts
+import { Level, Logger } from "nightingale-logger";
+import type { ComputedConfigForKey } from "nightingale-logger";
+import type { Handler } from "nightingale-types";
+
+export class IsolatedLogger extends Logger {
+  private readonly handler: Handler = {
+    minLevel: Level.INFO,
+    handle: (record) => {
+      console.log(record.message);
+    },
+  };
+
+  protected override getHandlersAndProcessors(
+    level: Level,
+  ): ComputedConfigForKey {
+    return {
+      handlers: level >= this.handler.minLevel ? [this.handler] : [],
+      processors: [],
+    };
+  }
+}
+```
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/reference/nightingale.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# nightingale
+
+Also exports [`Logger`](https://christophehurpeau.github.io/nightingale/reference/logger.md) and [`Level`](https://christophehurpeau.github.io/nightingale/reference/levels-and-types.md#level), with `levels` as an alias of `Level`.
+
+## Configuration
+
+### configure
+
+`configure(config: Config[]): void` replaces the configuration of all loggers. It prints a warning when there was already one.
+
+| Field of `Config` | Description |
+| - | - |
+| `key`, `keys`, `pattern` | loggers concerned, all by default. Only one of the three |
+| `handler`, `handlers` | handlers to add. Only one of the two |
+| `processor`, `processors` | processors to add. Only one of the two |
+| `stop` | ignore the following entries for these loggers |
+
+### addConfig
+
+`addConfig(config: Config, unshift = false): void` adds an entry at the end, or at the start with `true`.
+
+### listenUnhandledErrors
+
+`listenUnhandledErrors(logger?: Logger): void` logs `uncaughtException` and `unhandledRejection` as `error`. Node.js only. [The process no longer exits](https://christophehurpeau.github.io/nightingale/guide/errors.md#unhandled-errors) on them.
+
+## Handlers
+
+| Constructor | Options |
+| - | - |
+| `new ConsoleHandler(minLevel, options?)` | `formatter`: the `format` function of a formatter. `output`: function called with the formatted record and the record |
+| `new BrowserConsoleHandler(minLevel, options?)` | `theme`: `"light"` or `"dark"` |
+| `new ConsoleCLIHandler(minLevel, options?)` | `json`, `noColor` |
+| `new StringHandler(minLevel)` | none. The text is in the property `string` |
+
+`ConsoleHandler` accepts `theme` for compatibility with `BrowserConsoleHandler` and ignores it.
+
+### LoggerCLI
+
+`new LoggerCLI(key, options?)`, with the options `displayName`, `processors`, `json` and `noColor`. See [Command line tools](https://christophehurpeau.github.io/nightingale/guide/cli.md).
+
+### consoleOutput
+
+`consoleOutput(param, record)` writes a formatted record: on Node.js, the first item of `param` to `stdout`, or `stderr` from the level `ERROR`. Elsewhere, all the items with `console.log` or `console.error`.
+
+```ts
+import { JSONFormatter, consoleOutput } from "nightingale";
+import type { Handler } from "nightingale-types";
+
+export const jsonHandler: Handler = {
+  minLevel: 0,
+  handle: (record) => {
+    consoleOutput(JSONFormatter.format(record), record);
+  },
+};
+```
+
+### createFindDebugLevel
+
+`createFindDebugLevel(debugValue?)` takes a [debug value](https://christophehurpeau.github.io/nightingale/guide/debug.md#values), a `RegExp` or a list of names, and returns `(minLevel, key) => Level`.
+
+## Formatters
+
+`RawFormatter`, `ANSIFormatter`, `MarkdownFormatter`, `HTMLFormatter` and `JSONFormatter` are objects of type `NightingaleFormatter`, compared in [Handlers and formatters](https://christophehurpeau.github.io/nightingale/guide/handlers.md#change-the-format). `BrowserConsoleFormatter` is a class: `new BrowserConsoleFormatter(theme = "light")`.
+
+```ts
+import { Level, RawFormatter } from "nightingale";
+
+const [text] = RawFormatter.format({
+  key: "app",
+  level: Level.INFO,
+  datetime: new Date(),
+  message: "hello",
+  metadata: { port: 3000 },
+});
+// app 10:57:49 → hello { port: 3_000 }
+console.log(text);
+```
+
+### formatRecordToString
+
+`formatRecordToString(record, style)` returns `[text]`: display name or key, local time, symbol, message, metadata, extra and context. `style(styles, value)` returns the styled value.
+
+### formatObject
+
+`formatObject(object, style?, objectStyles?, options?)` formats an object like the metadata of a record. An empty object gives an empty string.
+
+```ts
+import { formatObject } from "nightingale";
+
+formatObject({ total: 1234567, tags: new Set(["a"]) });
+// { total: 1_234_567, tags: Set [ "a" ] }
+```
+
+`options.padding` (two spaces by default) indents the lines, when a value contains a line break or more than 80 characters. `options.maxDepth` (10 by default) limits the nesting: each nested level counts for two, and what is deeper becomes `{Object...}` or `[Array...]`.
+
+## Styles
+
+A style is one of these names. A value can have several, as in `["red", "bold"]`.
+
+- Colors: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, `gray`, `dim`, `orange`
+- Backgrounds: `bgBlack`, `bgRed`, `bgGreen`, `bgYellow`, `bgBlue`, `bgMagenta`, `bgCyan`, `bgWhite`
+- Text: `bold`, `underline`
+- Not in a terminal, where they throw: `italic`, `inverse`, `strikethrough`
+
+| Export | Description |
+| - | - |
+| `formatStyles` | styles by type of value. [Can be changed](https://christophehurpeau.github.io/nightingale/guide/handlers.md#change-the-colors-of-values) |
+| `levelToStyles` | styles of the message by level |
+| `levelToSymbol` | symbol before the message by level |
+| `styleToHtmlStyleThemeLight` | CSS to `open` and `close` each style, for a light background |
+| `styleToHtmlStyleThemeDark` | the same for a dark background |
+| `StyleToHtmlStyle` | type of the two themes |
+| `styleToHexColor` | hexadecimal value of `orange`, without `#` |
+
+
+
+---
+url: https://christophehurpeau.github.io/nightingale/reference/packages.md
+---
+
+> For AI agents: the complete documentation index is available at https://christophehurpeau.github.io/nightingale/llms.txt, the full documentation bundle is available at https://christophehurpeau.github.io/nightingale/llms-full.txt.
+
+# Other packages
+
+## nightingale-app-console
+
+| Export | Description |
+| - | - |
+| `appLogger`, `logger` | the same `Logger`, with the key `app` |
+| `configure`, `addConfig`, `Level`, `levels` | from [`nightingale`](https://christophehurpeau.github.io/nightingale/reference/nightingale.md) |
+
+Guide: [With the default setup](https://christophehurpeau.github.io/nightingale/guide/getting-started.md#with-the-default-setup).
+
+## nightingale-app-react-native
+
+| Export | Description |
+| - | - |
+| `appLogger` | `Logger` with the key `app` |
+| `ReactNativeConsoleHandler` | `new ReactNativeConsoleHandler(minLevel)`, for Android and iOS |
+| `ReactNativeConsoleHandlerForPlatform` | `BrowserConsoleHandler` on the web, `ReactNativeConsoleHandler` elsewhere |
+| `listenReactNativeUnhandledErrors(logger?)` | logs unhandled rejections and uncaught errors, needs Hermes |
+| `configure`, `addConfig`, `Level` | from [`nightingale`](https://christophehurpeau.github.io/nightingale/reference/nightingale.md) |
+
+Guide: [React Native and Expo](https://christophehurpeau.github.io/nightingale/guide/react-native.md).
+
+## nightingale-sentry
+
+`new SentryHandler(Sentry, minLevel, options?)`
+
+| Field of `Options` | Default | Result |
+| - | - | - |
+| `shouldSendAsException` | `metadata.error` is set and `metadata.unhandled` is not `true` | send with `captureException` |
+| `shouldSendAsBreadcrumb` | `false` | send with `addBreadcrumb` |
+| `getUser` | `undefined` | user of the exception |
+| `getTags` | `{}` | tags of the exception, added to `loggerKey` |
+| `getBreadcrumbCategory` | `undefined` | category of the breadcrumb |
+| `getBreadcrumbType` | `undefined` | type of the breadcrumb |
+
+Each option is a function that receives the record.
+
+| Type | Description |
+| - | - |
+| `SentryRequiredMethods` | the first argument: `addBreadcrumb`, `captureException` and `captureMessage` |
+| `MetadataWithError` | metadata with an optional `error` |
+
+`TRACE` and `DEBUG` become the Sentry level `debug`, `NOTICE` becomes `log`, and `CRITICAL` and above `fatal`.
+
+Guide: [Sentry](https://christophehurpeau.github.io/nightingale/guide/errors.md#sentry).
+
+## nightingale-slack
+
+`new SlackHandler(slackConfig, minLevel)`
+
+| Field of `SlackConfig` | Description |
+| - | - |
+| `webhookUrl` | URL of the webhook, required |
+| `channel` | channel to post to |
+| `username` | name of the sender |
+| `iconUrl`, `iconEmoji` | icon of the sender |
+
+`createBody(record, slackConfig)` returns the body of the request, to send it yourself.
+
+Guide: [Slack](https://christophehurpeau.github.io/nightingale/guide/integrations.md#slack).
+
+## nightingale-web-processor
+
+The default export is a processor. `ContextWithOptionalRequest` is the type of the context it reads: `{ request?: IncomingMessage }`.
+
+Guide: [Web requests](https://christophehurpeau.github.io/nightingale/guide/integrations.md#web-requests).
+
+## nightingale-winston-adapter
+
+`new WinstonAdapterHandler(transport, minLevel)`
+
+`WinstonTransportType` is the type of the transport, an object with `log(level, message, metadata, callback)`. `LogCallback` is the type of its callback, `(error) => void`.
+
+Guide: [Winston transports](https://christophehurpeau.github.io/nightingale/guide/integrations.md#winston-transports).
+
+## nightingale-unit-testing
+
+| Export | Description |
+| - | - |
+| `testLogger` | `Logger` with the key `unit-testing` |
+| `configure`, `addConfig`, `Level`, `levels`, `Logger` | from [`nightingale`](https://christophehurpeau.github.io/nightingale/reference/nightingale.md) |
+
+Guide: [Tests](https://christophehurpeau.github.io/nightingale/guide/testing.md).
+
+
