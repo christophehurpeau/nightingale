@@ -138,10 +138,6 @@ logger.error(new Error("payment failed"), { orderId: 12 });
 
 `listenUnhandledErrors()`, which `nightingale-app-console` calls when it is imported on Node.js, logs the error and keeps the process alive. Add `process.on("uncaughtException", () => process.exit(1))` when it must stop.
 
-### High: importing nightingale-app-console only for its effect
-
-Bundlers drop `import "nightingale-app-console"`, and an import of `addConfig` alone. Import and use `appLogger` from it.
-
 ### Medium: passing an interface as metadata
 
 ```ts
