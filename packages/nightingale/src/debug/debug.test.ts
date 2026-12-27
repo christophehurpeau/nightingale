@@ -49,3 +49,15 @@ describe("created with nightingale,-nightingale:debug", () => {
     expect(findDebugLevel(Level.INFO, "nightingale")).toBe(Level.ALL);
   });
 });
+
+describe("created with app:*", () => {
+  const findDebugLevel = createFindDebugLevel("app:*");
+  test("app and its children: should return level ALL", () => {
+    expect(findDebugLevel(Level.INFO, "app")).toBe(Level.ALL);
+    expect(findDebugLevel(Level.INFO, "app:services:mail")).toBe(Level.ALL);
+  });
+
+  test("a key with the same start: should return level passed", () => {
+    expect(findDebugLevel(Level.INFO, "application")).toBe(Level.INFO);
+  });
+});
