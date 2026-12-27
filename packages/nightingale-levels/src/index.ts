@@ -7,7 +7,8 @@
  * <li>ALL: Log everything. Not a level.</li>
  * <li>TRACE: Trace information</li>
  * <li>DEBUG: Detailed debug information</li>
- * <li>INFO: Normal but significant events</li>
+ * <li>INFO: Interesting events</li>
+ * <li>NOTICE: Normal but significant events</li>
  * <li>WARN: Exceptional occurrences that are not errors (Use of deprecated APIs)</li>
  * <li>WARNING: Alias for WARN</li>
  * <li>ERROR: Runtime errors that do not require immediate action but should be logged and monitored</li>
