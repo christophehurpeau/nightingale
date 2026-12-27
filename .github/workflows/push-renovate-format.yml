@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ssh-key: ${{ secrets.PUSH_DEPLOY_KEY }}
+          persist-credentials: false
 
       - name: Install pnpm
         uses: pnpm/action-setup@v6
@@ -44,4 +44,13 @@ jobs:
           git -c user.name="Christophe Hurpeau" \
             -c user.email="christophehurpeau@users.noreply.github.com" \
             commit -m "style: format" --author="github-actions[bot] <actions@github.com>"
-          git push --no-verify
+
+      # not an isolation: it only keeps the key off the disk while dependencies run
+      - name: Push
+        if: steps.git-check-modified.outputs.modified == 'true'
+        env:
+          PUSH_DEPLOY_KEY: ${{ secrets.PUSH_DEPLOY_KEY }}
+        run: |
+          eval "$(ssh-agent -s)"
+          ssh-add - <<< "$PUSH_DEPLOY_KEY"
+          git push --no-verify "git@github.com:$GITHUB_REPOSITORY.git" "HEAD:$GITHUB_REF"

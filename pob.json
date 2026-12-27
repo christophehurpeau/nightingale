@@ -3,7 +3,8 @@
   "project": {
     "type": "lib",
     "packageManager": "pnpm",
-    "ci": true
+    "ci": true,
+    "reviewtools": "https://reviewtools.chapplications.com"
   },
   "monorepo": {
     "storybook": false,

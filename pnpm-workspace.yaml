@@ -4,15 +4,22 @@ allowBuilds:
 minimumReleaseAge: 3600
 minimumReleaseAgeExclude:
   - "@pob/*"
-  - pob
   - pob-dependencies
   - check-package-dependencies
-  - alouette
-  - alouette-icons
+  - pnpm-dedup
+  - pm-dedup-core
+  - rollup-config-external-dependencies
   - nightingale
-  - nightingale-logger
+  - nightingale-app-react-native
+  - nightingale-console
+  - nightingale-level-names
   - nightingale-levels
+  - nightingale-logger
+  - nightingale-sentry
+  - nightingale-slack
   - nightingale-types
+  - "@reviewtools/cli"
+  - "@reviewtools/shared"
 nodeLinker: hoisted
 overrides:
   unhead>parse5: ^8.1.1
