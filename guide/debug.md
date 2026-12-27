@@ -32,13 +32,12 @@ To change the level of all the loggers of `nightingale-app-console`, use its [en
 | - | - |
 | `*` | all |
 | `app` | the key `app` only |
-| `app:*` | all keys that start with `app` |
+| `app:*` | `app` and its children |
 | `app,mylib` | `app` and `mylib`, separated by `,` or spaces |
 | `*,-app` | all except `app` |
-| `*,-app:*` | all except the keys that start with `app` |
+| `*,-app:*` | all except `app` and its children |
 | `/^app/` | the keys that match the regular expression |
 
-- `app:*` also matches `application`: it compares the start of the key, without the `:`.
 - `*` has a meaning only alone or in a final `:*`. `app*` matches nothing else than the key `app*`.
 - A regular expression has no flags and must be the whole value.
 - An invalid value throws. On Node.js, that includes a value meant for another tool, such as `DEBUG=express.*`: importing `nightingale` fails.

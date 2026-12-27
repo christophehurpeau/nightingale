@@ -42,7 +42,7 @@ configure([
 | `JSONFormatter` | JSON with `key`, `level` (a number), `datetime`, `message`, `metadata` and `extra` |
 | `BrowserConsoleFormatter` | arguments of `console.log`, with `%c` marks |
 
-- `HTMLFormatter` does not escape the message or the values. Escape them before showing the result in a page.
+- `HTMLFormatter` escapes the text of the record: do not escape it again.
 - `JSONFormatter` leaves out the context, writes an `Error` as its message and stack, a `bigint` as a string and a circular reference as `"[Circular]"`.
 - `ANSIFormatter` and `HTMLFormatter` throw on a style they do not know. `italic` and `strikethrough` are unknown to `ANSIFormatter`.
 
