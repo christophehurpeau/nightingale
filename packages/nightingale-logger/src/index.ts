@@ -251,9 +251,10 @@ export class Logger {
     const extendedMetadata =
       isMessageError && !(metadata && Object.hasOwn(metadata, "error"))
         ? { ...metadata, error: messageOrError }
-        : metadata;
+        : metadata && { ...metadata };
 
     const context = extendedMetadata?.context;
+    // a copy: the object of the caller is not changed
     if (extendedMetadata) {
       delete extendedMetadata.context;
     }

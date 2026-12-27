@@ -50,3 +50,19 @@ test("passing error", () => {
     metadata: { error },
   });
 });
+
+test("the metadata passed is not changed", () => {
+  const logger = new Logger("test");
+  logger.addRecord = vi.fn();
+  const metadata = Object.freeze({ context: { userId: 1 }, id: 2 });
+  logger.info("first", metadata);
+  logger.info("second", metadata);
+
+  expect(metadata).toStrictEqual({ context: { userId: 1 }, id: 2 });
+  for (const call of [1, 2]) {
+    expect(logger.addRecord).toHaveBeenNthCalledWith(
+      call,
+      expect.objectContaining({ context: { userId: 1 }, metadata: { id: 2 } }),
+    );
+  }
+});
