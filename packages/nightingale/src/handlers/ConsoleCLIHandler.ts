@@ -6,16 +6,25 @@ import type {
   LogRecord,
   Metadata,
 } from "nightingale-types";
-import { createFindDebugLevel } from "../debug/debug.ts";
+import { findDebugLevelFromEnv } from "../debug/findDebugLevelFromEnv.ts";
 import { ANSIFormatter } from "../formatters/ANSIFormatter.ts";
 import { JSONCLIFormatter } from "../formatters/JSONFormatter.ts";
 import { RawFormatter } from "../formatters/RawFormatter.ts";
 import { cliConsoleOutput } from "../outputs/cliConsoleOutput.ts";
 import { consoleOutput } from "../outputs/consoleOutput.ts";
 
+const isNoColorEnv = (): boolean => {
+  try {
+    return process.env.NO_COLOR === "1" || process.env.NO_COLOR === "true";
+  } catch {
+    // no `process` in a browser
+    return false;
+  }
+};
+
 const createHandle = ({
   json,
-  noColor = process.env.NO_COLOR === "1" || process.env.NO_COLOR === "true",
+  noColor = isNoColorEnv(),
 }: ConsoleCLIHandlerOptions): Handle => {
   const formatter = (() => {
     if (json) return JSONCLIFormatter.format;
@@ -27,7 +36,6 @@ const createHandle = ({
     output(formatter(record), record);
   };
 };
-const findDebugLevel = createFindDebugLevel(process.env.DEBUG);
 
 export interface ConsoleCLIHandlerOptions {
   json?: boolean;
@@ -44,7 +52,7 @@ export class ConsoleCLIHandler implements Handler {
 
   constructor(minLevel: Level, options: ConsoleCLIHandlerOptions = {}) {
     this.isHandling = (level: Level, key: string) =>
-      level >= findDebugLevel(minLevel, key);
+      level >= findDebugLevelFromEnv(minLevel, key);
     this.handle = createHandle(options);
   }
 }

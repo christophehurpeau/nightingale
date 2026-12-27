@@ -6,14 +6,25 @@ import type {
   LogRecord,
   Metadata,
 } from "nightingale-types";
-import { createFindDebugLevel } from "../debug/debug.ts";
+import { createFindDebugLevelFromUser } from "../debug/createFindDebugLevelFromUser.ts";
+import type { FindDebugLevel } from "../debug/debug.ts";
 import { getDebugString } from "../debug/getDebugString.ts";
 import { BrowserConsoleFormatter } from "../formatters/BrowserConsoleFormatter.ts";
 import { consoleOutput } from "../outputs/consoleOutput.ts";
 
-// debug string can change any time (localStorage), so we need a new object each time.
-const findDebugLevel = (minLevel: Level, key: string): Level =>
-  createFindDebugLevel(getDebugString())(minLevel, key);
+let lastDebugString: string | undefined;
+let lastFindDebugLevel: FindDebugLevel;
+
+// the debug string can change any time (localStorage): read at each call, parsed
+// (with a warning when it is invalid) only when it changed
+const findDebugLevel = (minLevel: Level, key: string): Level => {
+  const debugString = getDebugString();
+  if (debugString !== lastDebugString) {
+    lastDebugString = debugString;
+    lastFindDebugLevel = createFindDebugLevelFromUser(debugString);
+  }
+  return lastFindDebugLevel(minLevel, key);
+};
 
 type Theme = "dark" | "light";
 
