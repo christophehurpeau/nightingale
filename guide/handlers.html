@@ -5,12 +5,12 @@
 <title>Handlers and formatters - nightingale</title>
 <script>{;const saved = localStorage.getItem('rspress-theme-appearance');const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;const defaultTheme = 'auto';const theme = saved === 'light' || saved === 'dark' || saved === 'auto' ? saved : defaultTheme;const isDark = theme === 'auto' ? preferDark : theme === 'dark';document.documentElement.classList.toggle('dark', isDark);document.documentElement.classList.toggle('rp-dark', isDark);document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';}</script>
 <link href="/nightingale/static/css/styles.58b89e605b.css" rel="stylesheet">
-<link rel="preload" href="/nightingale/static/js/async/route-302ef6bfda5b.45b5a888e3.js" as="script">
+<link rel="preload" href="/nightingale/static/js/async/route-302ef6bfda5b.5644c9751f.js" as="script">
 <script defer src="/nightingale/static/js/styles.a61fa8a9f5.js"></script>
 <script defer src="/nightingale/static/js/lib-react.7020ca44dd.js"></script>
 <script defer src="/nightingale/static/js/lib-router.fa3daa66a7.js"></script>
 <script defer src="/nightingale/static/js/3.d1ac915905.js"></script>
-<script defer src="/nightingale/static/js/index.ca054e3894.js"></script>
+<script defer src="/nightingale/static/js/index.5d89b2f2dc.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.2.1">
 <link rel="alternate" type="text/markdown" href="https://christophehurpeau.github.io/nightingale/guide/handlers.md">
@@ -40,7 +40,7 @@
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Formatter</th><th>Result</th></tr></thead><tbody><tr><td><code>RawFormatter</code></td><td>text without style</td></tr><tr><td><code>ANSIFormatter</code></td><td>text with ANSI colors</td></tr><tr><td><code>MarkdownFormatter</code></td><td>text with Slack style marks: <code>*bold*</code>, <code>_italic_</code>, <code>~strikethrough~</code></td></tr><tr><td><code>HTMLFormatter</code></td><td>text with <code>&lt;span style=&quot;...&quot;&gt;</code></td></tr><tr><td><code>JSONFormatter</code></td><td>JSON with <code>key</code>, <code>level</code> (a number), <code>datetime</code>, <code>message</code>, <code>metadata</code> and <code>extra</code></td></tr><tr><td><code>BrowserConsoleFormatter</code></td><td>arguments of <code>console.log</code>, with <code>%c</code> marks</td></tr></tbody></table></div>
 <ul>
 <li><code>HTMLFormatter</code> does not escape the message or the values. Escape them before showing the result in a page.</li>
-<li><code>JSONFormatter</code> leaves out the context, writes an <code>Error</code> as its message and stack, and throws on a <code>bigint</code> or a circular reference.</li>
+<li><code>JSONFormatter</code> leaves out the context, writes an <code>Error</code> as its message and stack, a <code>bigint</code> as a string and a circular reference as <code>&quot;[Circular]&quot;</code>.</li>
 <li><code>ANSIFormatter</code> and <code>HTMLFormatter</code> throw on a style they do not know. <code>italic</code> and <code>strikethrough</code> are unknown to <code>ANSIFormatter</code>.</li>
 </ul>
 <p><code>format(record)</code> returns an array whose first item is the text. Only <code>BrowserConsoleFormatter</code> adds items.</p>
