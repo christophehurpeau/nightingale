@@ -16,60 +16,20 @@
 ## Install
 
 ```sh
-npm install --save nightingale-app-react-native
+npm install nightingale-app-react-native
 ```
 
 ## Usage
 
-```js
+```ts
 import { appLogger } from "nightingale-app-react-native";
 
 appLogger.info("hello");
+
+const logger = appLogger.child("services:mail");
+logger.debug("started");
 ```
 
-## Create children
+## Documentation
 
-```js
-const myServiceLogger = appLogger.child("services:myService");
-myServiceLogger.debug("started");
-```
-
-### The Logger class
-
-See the [Logger API](https://christophehurpeau.github.io/nightingale/classes/nightingale_logger_src.logger.html), with all the methods you call to log things.
-
-## Library
-
-If you're writing a library, use only [nightingale-logger](https://npmjs.org/package/nightingale-logger)
-
-## Change default levels
-
-You can override the config using configure:
-
-```js
-import {
-  configure,
-  ReactNativeConsoleHandler,
-  Level,
-} from "nightingale-app-react-native";
-
-configure(
-  process.env.NODE_ENV === "production"
-    ? []
-    : [
-        {
-          pattern: /^app(:|$)/,
-          handlers: [new ReactNativeConsoleHandler(Level.DEBUG)],
-          stop: true,
-        },
-        {
-          handlers: [new ReactNativeConsoleHandler(Level.INFO)],
-        },
-      ],
-);
-```
-
-## Use source maps to display error stack trace
-
-- for browser (expo web or react-native-web), see [nightingale-browser-console](https://npmjs.org/package/nightingale-browser-console)
-- for android/ios, [expo-sentry](https://docs.expo.io/guides/using-sentry/#publish-your-app-with-sourcemaps) can send sourcemaps when publishing for production.
+[React Native and Expo](https://christophehurpeau.github.io/nightingale/guide/react-native.html)

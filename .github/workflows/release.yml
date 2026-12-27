@@ -91,4 +91,4 @@ jobs:
       - name: Publish to npm
         if: github.ref == 'refs/heads/main' && !inputs.dry-run
         run: |
-          pnpm -r publish --no-git-checks --provenance
+          pnpm exec pob-version publish --provenance

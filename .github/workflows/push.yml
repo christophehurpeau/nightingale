@@ -58,6 +58,15 @@ jobs:
       - name: Eslint
         run: pnpm run lint:eslint
 
+      - name: Dedupe
+        run: pnpm run dedupe:check
+
+      - name: Check documentation
+        run: pnpm run docs:check
+
+      - name: Build documentation
+        run: pnpm run docs:build
+
   test:
     runs-on: ubuntu-latest
 

@@ -21,14 +21,8 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm run build
-
-      - name: Run tsc for tsc cache
-        run: pnpm tsc
-
-      - name: Generate Typedoc
-        run: pnpm typedoc --tsconfig tsconfig.doc.json
+      - name: Build documentation
+        run: pnpm run docs:build
 
       - name: Create nojekyll
         run: touch generated-docs/.nojekyll

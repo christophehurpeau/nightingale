@@ -57,6 +57,61 @@
       }
     },
     {
+      "label": "dedupe:check",
+      "problemMatcher": [],
+      "type": "npm",
+      "script": "dedupe:check",
+      "presentation": {
+        "panel": "dedicated",
+        "clear": true,
+        "isBackground": false
+      }
+    },
+    {
+      "label": "dedupe:fix",
+      "problemMatcher": [],
+      "type": "npm",
+      "script": "dedupe:fix",
+      "presentation": {
+        "panel": "dedicated",
+        "clear": true,
+        "isBackground": false
+      }
+    },
+    {
+      "label": "docs:build",
+      "problemMatcher": [],
+      "type": "npm",
+      "script": "docs:build",
+      "presentation": {
+        "panel": "dedicated",
+        "clear": true,
+        "isBackground": false
+      }
+    },
+    {
+      "label": "docs:check",
+      "problemMatcher": [],
+      "type": "npm",
+      "script": "docs:check",
+      "presentation": {
+        "panel": "dedicated",
+        "clear": true,
+        "isBackground": false
+      }
+    },
+    {
+      "label": "docs:dev",
+      "problemMatcher": [],
+      "type": "npm",
+      "script": "docs:dev",
+      "presentation": {
+        "panel": "dedicated",
+        "clear": true,
+        "isBackground": false
+      }
+    },
+    {
       "label": "format",
       "problemMatcher": [],
       "type": "npm",
@@ -72,17 +127,6 @@
       "problemMatcher": [],
       "type": "npm",
       "script": "format:check",
-      "presentation": {
-        "panel": "dedicated",
-        "clear": true,
-        "isBackground": false
-      }
-    },
-    {
-      "label": "generate:api",
-      "problemMatcher": [],
-      "type": "npm",
-      "script": "generate:api",
       "presentation": {
         "panel": "dedicated",
         "clear": true,

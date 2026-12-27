@@ -15,23 +15,19 @@
 
 ## Install
 
-```bash
-npm install --save nightingale-level-names
+```sh
+npm install nightingale-level-names nightingale-levels
 ```
 
 ## Usage
 
-```js
-import Level from "nightingale-Levels";
+```ts
 import levelNames from "nightingale-level-names";
+import { Level } from "nightingale-levels";
 
-console.log(levelNames.get(Level.TRACE));
-console.log(levelNames.get(Level.DEBUG));
-console.log(levelNames.get(Level.INFO));
-console.log(levelNames.get(Level.WARN));
-console.log(levelNames.get(Level.ERROR));
-console.log(levelNames.get(Level.CRITICAL));
-console.log(levelNames.get(Level.FATAL));
-console.log(levelNames.get(Level.ALERT));
-console.log(levelNames.get(Level.EMERGENCY));
+console.log(levelNames.get(Level.WARN)); // "warn"
 ```
+
+## Documentation
+
+[Levels and types](https://christophehurpeau.github.io/nightingale/reference/levels-and-types.html#nightingale-level-names)

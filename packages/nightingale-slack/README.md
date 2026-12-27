@@ -17,24 +17,20 @@
 ## Install
 
 ```sh
-npm install --save nightingale nightingale-slack
+npm install nightingale nightingale-slack
 ```
 
 ## Usage
 
-```js
-import { configure, Level } from 'nightingale';
-import { SlackHandler } from 'nightingale-slack';
+```ts
+import { Level, configure } from "nightingale";
+import { SlackHandler } from "nightingale-slack";
 
-const slackErrorConfig = {
-  webhookUrl: string,
-  channel: ?string,
-  username: ?string,
-  iconUrl: ?string,
-  iconEmoji: ?string,
-};
+declare const webhookUrl: string;
 
-configure([
-  { handlers: [new SlackHandler(slackErrorConfig, Level.ERROR)]
-])
+configure([{ handlers: [new SlackHandler({ webhookUrl }, Level.ERROR)] }]);
 ```
+
+## Documentation
+
+[Slack](https://christophehurpeau.github.io/nightingale/guide/integrations.html#slack)

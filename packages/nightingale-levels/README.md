@@ -15,18 +15,18 @@
 
 ## Install
 
-```bash
-npm install --save nightingale-levels
+```sh
+npm install nightingale-levels
 ```
 
 ## Usage
 
-```js
+```ts
 import { Level } from "nightingale-levels";
 
-console.log(Level.INFO);
+console.log(Level.INFO); // 200
 ```
 
-## List of levels
+## Documentation
 
-see https://christophehurpeau.github.io/nightingale/enums/nightingale_levels_src.Level.html
+[List of levels](https://christophehurpeau.github.io/nightingale/reference/levels-and-types.html#level)
