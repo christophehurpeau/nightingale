@@ -81,6 +81,7 @@ configure([
 - The handlers of all matching entries add up, in order. `stop: true` is what prevents a record from being printed twice.
 - `key: "app"` matches this key only. Use a pattern for the children.
 - In a browser, use `BrowserConsoleHandler`.
+- To see more logs without a code change: `DEBUG=app:*` on Node.js. With `nightingale-app-console`, also `NIGHTINGALE_APP_MIN_LEVEL` or `NIGHTINGALE_LIB_MIN_LEVEL`, set to a number (`100` for debug), never to a name.
 
 Add a handler to an existing setup with `true` as second argument, so that it comes before the entries that have `stop: true`:
 
@@ -156,10 +157,6 @@ logger.error(new Error("payment failed"), { orderId: 12 });
 ### High: importing nightingale-app-console only for its effect
 
 Bundlers drop `import "nightingale-app-console"`, and an import of `addConfig` alone. Import and use `appLogger` from it.
-
-### Medium: using DEBUG to show more logs on Node.js
-
-`DEBUG=app:*` has no effect on `new ConsoleHandler(Level.INFO)`. Set `handler.minLevel = Level.ALL` after creating it: the level given to the constructor still applies without `DEBUG`. With `nightingale-app-console`, set `NIGHTINGALE_APP_MIN_LEVEL` or `NIGHTINGALE_LIB_MIN_LEVEL` to a number (`100` for debug), never to a name.
 
 ### Medium: passing an interface as metadata
 
