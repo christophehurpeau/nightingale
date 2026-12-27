@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  Deprecated: use NightingaleBrowserConsoleFormatter from nightingale
+  Deprecated: use BrowserConsoleFormatter from nightingale
 </p>
 
 <p align="center">
@@ -23,8 +23,8 @@ npm install --save nightingale
 ## Usage
 
 ```js
-import { NightingaleBrowserConsoleFormatter } from "nightingale";
+import { BrowserConsoleFormatter } from "nightingale";
 
-const formatter = new NightingaleBrowserConsoleFormatter("light");
+const formatter = new BrowserConsoleFormatter("light");
 formatter.format(record);
 ```
