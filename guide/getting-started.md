@@ -68,7 +68,7 @@ logger.debug("started");
 | `app` and its children | `DEBUG`, or `INFO` when `NODE_ENV=production` | `NIGHTINGALE_APP_MIN_LEVEL` |
 | all others | `INFO` | `NIGHTINGALE_LIB_MIN_LEVEL` |
 
-The variables take the [number of a level](https://christophehurpeau.github.io/nightingale/guide/loggers.md#levels), not its name. A value that is not a number silences the loggers.
+The variables take the [number of a level](https://christophehurpeau.github.io/nightingale/guide/loggers.md#levels), not its name. A value that is not a number is ignored with a warning.
 
 ```sh
 NIGHTINGALE_APP_MIN_LEVEL=0 node .
