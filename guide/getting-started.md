@@ -76,7 +76,7 @@ NIGHTINGALE_APP_MIN_LEVEL=0 node .
 
 On Node.js, importing the package also sets `Error.stackTraceLimit` to `Infinity` and calls `listenUnhandledErrors(appLogger)`: **an uncaught exception is logged and the process continues**. See [Unhandled errors](https://christophehurpeau.github.io/nightingale/guide/errors.md#unhandled-errors).
 
-Import `appLogger` (or its alias `logger`) and use it. The package is marked as free of side effects, so a bundler drops the default setup when you write only `import "nightingale-app-console"` or import only `addConfig`.
+To get only the setup, write `import "nightingale-app-console"`. `logger` is an alias of `appLogger`.
 
 To add a handler to this setup, use [`addConfig`](https://christophehurpeau.github.io/nightingale/guide/configuration.md#add-a-configuration).
 
