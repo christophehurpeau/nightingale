@@ -87,7 +87,13 @@ export class LoggerCLI extends Logger {
       return fn() as Result extends Promise<infer V> ? Promise<V> : Awaited<T>;
     } else {
       console.group(name);
-      const result = fn();
+      let result: Result;
+      try {
+        result = fn();
+      } catch (error) {
+        console.groupEnd();
+        throw error;
+      }
       if (result instanceof Promise) {
         return result.finally(() => {
           console.groupEnd();
