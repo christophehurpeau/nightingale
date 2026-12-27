@@ -1,0 +1,19 @@
+[
+  { "type": "file", "name": "getting-started", "label": "Getting started" },
+  { "type": "file", "name": "browser", "label": "Browser" },
+  { "type": "file", "name": "react-native", "label": "React Native and Expo" },
+  { "type": "section-header", "label": "Logging" },
+  { "type": "file", "name": "loggers", "label": "Loggers and levels" },
+  { "type": "file", "name": "configuration", "label": "Configuration" },
+  { "type": "file", "name": "handlers", "label": "Handlers and formatters" },
+  { "type": "file", "name": "debug", "label": "Debug filtering" },
+  { "type": "section-header", "label": "Tasks" },
+  { "type": "file", "name": "errors", "label": "Error reporting and Sentry" },
+  {
+    "type": "file",
+    "name": "integrations",
+    "label": "Requests, Slack, winston"
+  },
+  { "type": "file", "name": "cli", "label": "Command line tools" },
+  { "type": "file", "name": "testing", "label": "Tests" }
+]

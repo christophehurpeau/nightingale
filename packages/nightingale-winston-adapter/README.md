@@ -15,26 +15,23 @@
 
 ## Install
 
+```sh
+npm install nightingale nightingale-winston-adapter
 ```
-npm install --save nightingale nightingale-winston-adapter
-npm install --save winston-logstash # example with winston-logstash
+
+## Usage
+
+```ts
+import { Level, configure } from "nightingale";
+import { WinstonAdapterHandler } from "nightingale-winston-adapter";
+import type { WinstonTransportType } from "nightingale-winston-adapter";
+
+// a transport with the winston 2 signature
+declare const transport: WinstonTransportType;
+
+configure([{ handlers: [new WinstonAdapterHandler(transport, Level.INFO)] }]);
 ```
 
-## How to use
+## Documentation
 
-```js
-import { addGlobalHandler, Level } from "nightingale";
-import WinstonAdapterHandler from "nightingale-winston-adapter";
-import LogStash from "winston-logstash";
-
-// create transport
-const logmaticTransport = new Logstash({
-  port: 0000,
-  host: "api.logmatic.io",
-  meta: { logmaticKey: "xxxxxxxx" },
-  node_name: "my node name",
-});
-
-// add the transport as a nightingale handler for all loggers
-addGlobalHandler(new WinstonAdapterHandler(logmaticTransport, Level.ALL));
-```
+[Winston transports](https://christophehurpeau.github.io/nightingale/guide/integrations.html#winston-transports)

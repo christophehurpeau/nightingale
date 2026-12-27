@@ -14,30 +14,24 @@
   <a href="https://codecov.io/gh/christophehurpeau/nightingale"><img src="https://img.shields.io/codecov/c/github/christophehurpeau/nightingale/main.svg?style=flat-square"></a>
 </p>
 
-## nightingale
-
-To see the full documentation, go to https://www.npmjs.com/package/nightingale
-
-To see the Logger API, go to https://christophehurpeau.github.io/nightingale/classes/nightingale_logger_src.logger.html
-
 ## Install
 
 ```sh
-npm install --save nightingale-logger
+npm install nightingale-logger
 ```
-
-## Levels
-
-[nightingale-levels](https://www.npmjs.com/package/nightingale-levels)
 
 ## Usage
 
-```js
-import Logger from "nightingale-logger";
+```ts
+import { Logger } from "nightingale-logger";
 
 const logger = new Logger("mylib");
 
-logger.info("This is a log");
-logger.warn("This is a warning !");
-logger.success("It works !");
+logger.info("cache warmed", { entries: 120 });
 ```
+
+Nothing is printed until the application configures a handler with [nightingale](https://npmjs.org/package/nightingale).
+
+## Documentation
+
+[Loggers and levels](https://christophehurpeau.github.io/nightingale/guide/loggers.html) and [Logger reference](https://christophehurpeau.github.io/nightingale/reference/logger.html)

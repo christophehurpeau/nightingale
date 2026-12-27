@@ -15,33 +15,29 @@
 
 ## Install
 
-```bash
-npm install --save nightingale-web-processor
+```sh
+npm install nightingale nightingale-web-processor
 ```
 
 ## Usage
 
-```js
-import Koa from "koa";
+```ts
+import { createServer } from "node:http";
+import { ConsoleHandler, Level, Logger, configure } from "nightingale";
 import webProcessor from "nightingale-web-processor";
 
 configure([
-  {
-    key: "app",
-    handlers: [new ConsoleHandler(Level.ALL)],
-    processors: [webProcessor],
-  },
+  { processors: [webProcessor], handlers: [new ConsoleHandler(Level.INFO)] },
 ]);
 
-const app = new Koa();
+const appLogger = new Logger("app");
 
-app.use((ctx, next) => {
-  ctx.logger = appLogger.context({ request: ctx.req });
-  return next();
-});
-
-app.use(async (ctx) => {
-  ctx.logger.info("got request !");
-  ctx.body = "ok";
-});
+createServer((request, response) => {
+  appLogger.context({ request }).info("request received");
+  response.end("ok");
+}).listen(3000);
 ```
+
+## Documentation
+
+[Web requests](https://christophehurpeau.github.io/nightingale/guide/integrations.html#web-requests)
