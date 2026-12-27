@@ -17,8 +17,10 @@ const createTestFunctionFromRegexpString = (value: string): TestFunction => {
 
 const createTestFunctionFromValue = (value: string): TestFunction => {
   if (value.endsWith(":*")) {
-    value = value.slice(0, -2);
-    return (string: string) => string.startsWith(value);
+    const key = value.slice(0, -2);
+    const childrenPrefix = value.slice(0, -1);
+    return (string: string) =>
+      string === key || string.startsWith(childrenPrefix);
   }
 
   return (string: string) => string === value;
