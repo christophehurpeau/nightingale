@@ -2,6 +2,11 @@
   Logger for browser and node, see [nightingale](packages/nightingale) to get started !
 </h1>
 
+<p align="center">
+  <a href="https://github.com/christophehurpeau/nightingale/actions/workflows/reviewtools.yml"><img src="https://reviewtools.chapplications.com/api/badges/github/christophehurpeau/nightingale/coverage.svg?project=nightingale" alt="coverage"></a>
+  <a href="https://github.com/christophehurpeau/nightingale/actions/workflows/reviewtools.yml"><img src="https://reviewtools.chapplications.com/api/badges/github/christophehurpeau/nightingale/size.svg?project=nightingale" alt="bundle size"></a>
+</p>
+
 <h3>📦 Packages</h3>
 
 This repository is a monorepo using workspaces.

@@ -18,8 +18,11 @@ importers:
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
       '@pob/root':
-        specifier: 31.0.0
-        version: 31.0.0
+        specifier: 31.1.0
+        version: 31.1.0
+      '@reviewtools/cli':
+        specifier: 0.2.1
+        version: 0.2.1(@typescript/typescript6@6.0.2)
       '@rspress/core':
         specifier: 2.2.1
         version: 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -81,6 +84,13 @@ importers:
       nightingale:
         specifier: workspace:*
         version: link:../nightingale
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-app-console:
     dependencies:
@@ -128,18 +138,39 @@ importers:
       nightingale:
         specifier: workspace:*
         version: link:../nightingale
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-browser-console-formatter:
     dependencies:
       nightingale:
         specifier: workspace:*
         version: link:../nightingale
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-console:
     dependencies:
       nightingale:
         specifier: workspace:*
         version: link:../nightingale
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-console-example:
     dependencies:
@@ -174,12 +205,26 @@ importers:
       nightingale:
         specifier: workspace:*
         version: link:../nightingale
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-debug:
     dependencies:
       nightingale:
         specifier: workspace:*
         version: link:../nightingale
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-example:
     dependencies:
@@ -208,6 +253,13 @@ importers:
       nightingale:
         specifier: workspace:*
         version: link:../nightingale
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-html-formatter:
     dependencies:
@@ -218,12 +270,25 @@ importers:
       nightingale-levels:
         specifier: workspace:*
         version: link:../nightingale-levels
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-json-formatter:
     dependencies:
       nightingale:
         specifier: workspace:*
         version: link:../nightingale
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-level-names:
     devDependencies:
@@ -273,6 +338,13 @@ importers:
       nightingale:
         specifier: workspace:*
         version: link:../nightingale
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-raw-formatter:
     dependencies:
@@ -286,6 +358,12 @@ importers:
       nightingale-levels:
         specifier: workspace:*
         version: link:../nightingale-levels
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-react-native-console:
     dependencies:
@@ -295,6 +373,13 @@ importers:
       react-native:
         specifier: '*'
         version: 0.83.1(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1)
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-sentry:
     dependencies:
@@ -345,6 +430,13 @@ importers:
       nightingale:
         specifier: workspace:*
         version: link:../nightingale
+    devDependencies:
+      tsrs:
+        specifier: 7.1.0
+        version: 7.1.0
+      typescript:
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
 
   packages/nightingale-types:
     dependencies:
@@ -1380,13 +1472,13 @@ packages:
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
-  '@pob/root@31.0.0':
-    resolution: {integrity: sha512-ZhbQz79/ppz6PIa6FsAxDSi9y5U1lm25iyKGUeyUUJJZyezkdavmR5YBs746vg7bx5mwhFjejv+QAIaYG2xRxw==}
+  '@pob/root@31.1.0':
+    resolution: {integrity: sha512-oB2Q5rgM7/59Ms/3gr7fBLjprJ3r/zF95d1UczIMoNHdx+PTeNGoQS1nKHzQqZzzXEhTVKLNIMn4KwAkMSjQBQ==}
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
-  '@pob/version@10.2.0':
-    resolution: {integrity: sha512-MlRUmlwu+DNkUQKnz1Wt0cos4VqixFdfXp37El+10bHeJIyWb5LpfLJ3qhoyJb55eVG4KYfufqpYCe/Rl50xaQ==}
+  '@pob/version@10.2.1':
+    resolution: {integrity: sha512-dScF7bH+YtFKMbkJ+Tcv90pKdek315AIbzg9B06iEBum+/LytYygst/GhuipNpqJEhmaowMBYdjS4BVME3BzAw==}
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
@@ -1448,6 +1540,20 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
+
+  '@reviewtools/cli@0.2.1':
+    resolution: {integrity: sha512-kRKjYrVcOsKYiFmKQ56jd+WfLqGfJJd8LQKgXzp272itHRTPSZtdx4ylF2wdkVkOPD0R9BuxxJscwcuzY82nBw==}
+    engines: {node: '>=24.6.0'}
+    hasBin: true
+    peerDependencies:
+      typescript: '>=5.0.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@reviewtools/shared@0.2.0':
+    resolution: {integrity: sha512-tRrH7Il0CmUeNimOozEY0yXSOohyGmbCChIbKEq6LpLdd2hBWx0zMxM39QaPXBOorbe30GrnXf3Mtq44w0M1eg==}
+    engines: {node: '>=24.6.0'}
 
   '@rolldown/binding-android-arm-eabi@1.6.0':
     resolution: {integrity: sha512-YMjMgmqf/nk+tzo2uKPmggduG4Ep9PU55Q9neFpo1b22ptLEl0+Ojww4pPh9uFaI7En7ylfX/RUh9WU6RBGq6w==}
@@ -3941,6 +4047,16 @@ packages:
     resolution: {integrity: sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA==}
     engines: {node: '>= 6'}
 
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   pluralize@8.0.0:
     resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
     engines: {node: '>=4'}
@@ -3954,8 +4070,8 @@ packages:
     engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
     hasBin: true
 
-  pob-dependencies@31.0.0:
-    resolution: {integrity: sha512-KeXsz+LOAzRryn0xGpTzk165m3fy3uHj5v6cT2kC/XS4AFO+o88IMokitCibYH/NFJ15SYJ4ZTtpIxc398O2iw==}
+  pob-dependencies@31.1.0:
+    resolution: {integrity: sha512-XTp6AnuY4+jqwOM8lDTssjxxsY05Brv/skdkCL0j98zV91eKdd6eLnB+6skJh4g8n3p+hLfDNgAOoonm9oACUQ==}
     engines: {node: ^24.24.0 || >=26.15.0}
 
   postcss-value-parser@4.2.0:
@@ -5455,12 +5571,12 @@ snapshots:
     dependencies:
       rollup: 5.2.1
 
-  '@pob/root@31.0.0':
+  '@pob/root@31.1.0':
     dependencies:
       '@commitlint/format': 21.3.0
       '@commitlint/lint': 21.3.0
       '@commitlint/types': 21.3.0
-      '@pob/version': 10.2.0
+      '@pob/version': 10.2.1
       conventional-changelog-conventionalcommits: 10.4.3
       conventional-changelog-writer: 9.3.0
       conventional-commits-parser: 7.1.6
@@ -5470,7 +5586,7 @@ snapshots:
       oxlint: 1.99.0(oxlint-tsgolint@7.1.2000)
       oxlint-tsgolint: 7.1.2000
       picomatch: 4.0.7
-      pob-dependencies: 31.0.0
+      pob-dependencies: 31.1.0
       semver: 7.8.6
       unbash: 6.0.6
     transitivePeerDependencies:
@@ -5478,7 +5594,7 @@ snapshots:
       - svelte
       - vite-plus
 
-  '@pob/version@10.2.0':
+  '@pob/version@10.2.1':
     dependencies:
       commander: 15.1.0
       conventional-changelog-conventionalcommits: 10.4.3
@@ -5556,6 +5672,15 @@ snapshots:
       react-native: 0.83.1(@babel/core@7.29.7(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1)
     optionalDependencies:
       '@types/react': 19.3.4
+
+  '@reviewtools/cli@0.2.1(@typescript/typescript6@6.0.2)':
+    dependencies:
+      '@reviewtools/shared': 0.2.0
+      playwright: 1.66.1
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
+
+  '@reviewtools/shared@0.2.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.6.0':
     optional: true
@@ -8429,6 +8554,12 @@ snapshots:
 
   pirates@4.0.7: {}
 
+  playwright-core@1.66.1: {}
+
+  playwright@1.66.1:
+    dependencies:
+      playwright-core: 1.66.1
+
   pluralize@8.0.0: {}
 
   pm-dedup-core@3.0.1:
@@ -8445,7 +8576,7 @@ snapshots:
       tslib: 2.9.1
       yaml: 2.9.1
 
-  pob-dependencies@31.0.0: {}
+  pob-dependencies@31.1.0: {}
 
   postcss-value-parser@4.2.0: {}
 

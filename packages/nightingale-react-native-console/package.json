@@ -35,6 +35,8 @@
     }
   },
   "scripts": {
+    "build": "pnpm run build:definitions",
+    "build:definitions": "tsrs --lib esnext --noEmit --skipLibCheck ./lib/index.d.ts",
     "lint": "pnpm run lint:oxlint && pnpm run lint:eslint",
     "lint:eslint": "pnpm --dir '../..' exec eslint --quiet 'packages/nightingale-react-native-console'",
     "lint:oxlint": "pnpm --dir '../..' exec oxlint --quiet 'packages/nightingale-react-native-console'",
@@ -42,6 +44,10 @@
   },
   "dependencies": {
     "nightingale-app-react-native": "workspace:*"
+  },
+  "devDependencies": {
+    "tsrs": "7.1.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "peerDependencies": {
     "react-native": "*"
