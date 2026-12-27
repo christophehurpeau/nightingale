@@ -35,10 +35,8 @@ export function formatRecordToString<T extends Metadata>(
   }
 
   if (message) {
-    if (styles) {
-      message = style(styles, message);
-    }
-    parts.push(message);
+    // without styles too: a formatter can escape the text it receives
+    parts.push(style(styles, message));
   }
 
   const formatRecordObject = (
