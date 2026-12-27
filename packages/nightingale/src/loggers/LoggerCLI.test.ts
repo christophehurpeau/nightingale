@@ -24,6 +24,27 @@ describe("LoggerCLI", () => {
     );
   });
 
+  test("group is closed when the function throws", async () => {
+    const group = vi.spyOn(console, "group").mockImplementation(() => {});
+    const groupEnd = vi.spyOn(console, "groupEnd").mockImplementation(() => {});
+    const logger = new LoggerCLI("test", { noColor: true });
+
+    expect(() =>
+      logger.group("sync", () => {
+        throw new Error("sync error");
+      }),
+    ).toThrow("sync error");
+    expect(groupEnd).toHaveBeenCalledTimes(1);
+
+    await expect(
+      logger.group("async", () => Promise.reject(new Error("async error"))),
+    ).rejects.toThrow("async error");
+    expect(group).toHaveBeenCalledTimes(2);
+    expect(groupEnd).toHaveBeenCalledTimes(2);
+    group.mockRestore();
+    groupEnd.mockRestore();
+  });
+
   test("LoggerCLI JSON", () => {
     vi.useFakeTimers({
       now: new Date("2023-10-01T10:57:49.000Z"),
