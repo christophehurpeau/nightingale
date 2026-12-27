@@ -32,6 +32,7 @@ export interface ConsoleHandlerOptions {
 }
 
 export class ConsoleHandler implements Handler {
+  // the logger filters by minLevel before isHandling, which reads DEBUG
   minLevel: Level = Level.ALL;
 
   isHandling: IsHandling;
@@ -39,7 +40,6 @@ export class ConsoleHandler implements Handler {
   handle: Handle;
 
   constructor(minLevel: Level, options: ConsoleHandlerOptions = {}) {
-    this.minLevel = minLevel;
     this.isHandling = (level: Level, key: string) =>
       level >= findDebugLevel(minLevel, key);
     this.handle = createHandle(options.formatter, options.output);
