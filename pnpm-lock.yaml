@@ -18,8 +18,8 @@ importers:
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
       '@pob/root':
-        specifier: 31.1.0
-        version: 31.1.0
+        specifier: 31.2.0
+        version: 31.2.0
       '@reviewtools/cli':
         specifier: 0.3.0
         version: 0.3.0(@typescript/typescript6@6.0.2)
@@ -1472,13 +1472,13 @@ packages:
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
-  '@pob/root@31.1.0':
-    resolution: {integrity: sha512-oB2Q5rgM7/59Ms/3gr7fBLjprJ3r/zF95d1UczIMoNHdx+PTeNGoQS1nKHzQqZzzXEhTVKLNIMn4KwAkMSjQBQ==}
+  '@pob/root@31.2.0':
+    resolution: {integrity: sha512-mY56nDQ9Q3/lPu2iTVgsR94Cp1SxRuZZ3W1iL+K8+Y3t0a1q5EU2aEghTBMWlX1Llv99HLERTUGnaTMWDlsCUw==}
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
-  '@pob/version@10.2.1':
-    resolution: {integrity: sha512-dScF7bH+YtFKMbkJ+Tcv90pKdek315AIbzg9B06iEBum+/LytYygst/GhuipNpqJEhmaowMBYdjS4BVME3BzAw==}
+  '@pob/version@10.2.2':
+    resolution: {integrity: sha512-ky+toihTpBdZWGwDUmI/vLxYQLMVxq07q03nsX9YC6zIla2jPUUQ8rTDk4WHv98Qk+1W8PcAIlNKNGQ3AMkIvg==}
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
@@ -3867,20 +3867,20 @@ packages:
     resolution: {integrity: sha512-8Ofs/AUQh8MaEcrlq5xOX0CQ9ypTF5dl78mjlMNfOK08fzpgTHQRQPBxcPlEtIw0yRpws+Zo/3r+5WRby7u3Gg==}
     engines: {node: '>= 0.6'}
 
-  nightingale-levels@19.0.0:
-    resolution: {integrity: sha512-Y5sQEaWgZN33OzvDLK6u5sYuVvr5iyCpJLQvmmXFS1jkLTa/k2xlclYbBgG9DOUsks1O9M9uO+vwoUxVsyAzpA==}
+  nightingale-levels@19.0.1:
+    resolution: {integrity: sha512-ayR/v4O4D4CR8VKxD9ZD/+LgCxKxHK4NGBhI4Oa3MBNEGFU3j4KO39CVGfav3GQWCaK5/dZr28vs9cl6DUIStw==}
     engines: {node: ^24.24.0 || >=26.15.0}
 
-  nightingale-logger@19.0.0:
-    resolution: {integrity: sha512-yltS+E0c6ljigL3Vvl7G50HZ3MfW8PntVaIwI8tJ+omQu+XeRWWLqtaJRX3FQcWhTCYTQdpp3CLsOE5pxeZ2fQ==}
+  nightingale-logger@19.0.1:
+    resolution: {integrity: sha512-j53Lov4jV1BNuyqV9DNL1dD6OvoM8JfyWTDOOaeRF2DV9XYF8OtIlAWCawVBRw5Fmn3otwgcEaEOzOHb1Fnr+Q==}
     engines: {node: ^24.24.0 || >=26.15.0}
 
-  nightingale-types@19.0.0:
-    resolution: {integrity: sha512-BoKo6+gKoJ9YKUFj3HJ10hL6XohrIwDZpzuEg3zxyF12X9M6rHV/ORABNkMeh45HG40q+mVae5kDgaQsjHWk0A==}
+  nightingale-types@19.0.1:
+    resolution: {integrity: sha512-22AS2nM5vkfrkPZWXw5YyO+J6CXEYbHCJdd7IFUNaGe9GLINjIZGX95MpEiqsk0XF0hL7P8PZUwMVEbgvfkL3Q==}
     engines: {node: ^24.24.0 || >=26.15.0}
 
-  nightingale@19.0.0:
-    resolution: {integrity: sha512-DLmEHXIUOCQcMD6VsZNB4QBsEnpopekMOueuKByt9F6KKgXKS6QNHKSC9PrbKkSAJ2dvwY7BmLlzSsrzJTA+pw==}
+  nightingale@19.0.1:
+    resolution: {integrity: sha512-LfZE6CJJKVxTH8wc3Jc5GaVZqVOlXbTCa7FvD+Do6HvupKCjDVx6fiwmIOFZ0KSSKJV0iTI+VsIF8Uwy/Jf8wQ==}
     engines: {node: ^24.24.0 || >=26.15.0}
 
   node-fetch@2.7.0:
@@ -5571,12 +5571,12 @@ snapshots:
     dependencies:
       rollup: 5.2.1
 
-  '@pob/root@31.1.0':
+  '@pob/root@31.2.0':
     dependencies:
       '@commitlint/format': 21.3.0
       '@commitlint/lint': 21.3.0
       '@commitlint/types': 21.3.0
-      '@pob/version': 10.2.1
+      '@pob/version': 10.2.2
       conventional-changelog-conventionalcommits: 10.4.3
       conventional-changelog-writer: 9.3.0
       conventional-commits-parser: 7.1.6
@@ -5594,14 +5594,14 @@ snapshots:
       - svelte
       - vite-plus
 
-  '@pob/version@10.2.1':
+  '@pob/version@10.2.2':
     dependencies:
       commander: 15.1.0
       conventional-changelog-conventionalcommits: 10.4.3
       conventional-changelog-preset-loader: 6.0.1
       conventional-changelog-writer: 9.3.0
       conventional-commits-parser: 7.1.6
-      nightingale: 19.0.0
+      nightingale: 19.0.1
       semver: 7.8.6
 
   '@react-native/assets-registry@0.83.1': {}
@@ -8343,25 +8343,25 @@ snapshots:
 
   negotiator@1.0.0: {}
 
-  nightingale-levels@19.0.0: {}
+  nightingale-levels@19.0.1: {}
 
-  nightingale-logger@19.0.0:
+  nightingale-logger@19.0.1:
     dependencies:
       '@types/node': 24.10.4
-      nightingale-levels: 19.0.0
-      nightingale-types: 19.0.0
+      nightingale-levels: 19.0.1
+      nightingale-types: 19.0.1
 
-  nightingale-types@19.0.0:
+  nightingale-types@19.0.1:
     dependencies:
-      nightingale-levels: 19.0.0
+      nightingale-levels: 19.0.1
 
-  nightingale@19.0.0:
+  nightingale@19.0.1:
     dependencies:
       '@types/node': 24.10.4
       ansi-styles: 7.0.0
-      nightingale-levels: 19.0.0
-      nightingale-logger: 19.0.0
-      nightingale-types: 19.0.0
+      nightingale-levels: 19.0.1
+      nightingale-logger: 19.0.1
+      nightingale-types: 19.0.1
 
   node-fetch@2.7.0:
     dependencies:
