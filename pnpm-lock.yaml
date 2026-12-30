@@ -36,8 +36,8 @@ importers:
         specifier: 10.17.0
         version: 10.17.0(supports-color@8.1.1)
       pnpm-dedup:
-        specifier: 3.1.1
-        version: 3.1.1
+        specifier: 4.0.0
+        version: 4.0.0
       tsrs:
         specifier: 7.1.0
         version: 7.1.0
@@ -4061,13 +4061,13 @@ packages:
     resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
     engines: {node: '>=4'}
 
-  pm-dedup-core@3.0.1:
-    resolution: {integrity: sha512-7ZtOs9jSXADrOD9yUDov1En24Eq7oMmW5vhzoyYUYmwq30ZFqQdnfqQTu9P826oSuu6It4c50Z1J/jnxZPjeIQ==}
-    engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
+  pm-dedup-core@4.0.0:
+    resolution: {integrity: sha512-6tjEfvV9wHqVIxFQMDGNQz4E7a90VLTvWxyXB3murJXNbXjg0cO0lsPKCzv/myvUlRDaAnFhYuJ0GX1gzT1gvQ==}
+    engines: {node: ^24.24.0 || >=26.15.0}
 
-  pnpm-dedup@3.1.1:
-    resolution: {integrity: sha512-lxL2L4jJBtli4deuAD5o7Gj74kSlNgHY1IpTqlKW9LBI/Ckg9a29BwZhARwvwy9sa5CRvctxESkoZ63S0v0PJQ==}
-    engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
+  pnpm-dedup@4.0.0:
+    resolution: {integrity: sha512-TOeEJtT//j3Uy/MpS7gu9ZisxUVwQqvXXr+L3XSq1t4HvC5+VvGXmqUs1+xadfEhibxXux/TYtHOK4GZWhNR1Q==}
+    engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
   pob-dependencies@31.1.0:
@@ -8562,16 +8562,16 @@ snapshots:
 
   pluralize@8.0.0: {}
 
-  pm-dedup-core@3.0.1:
+  pm-dedup-core@4.0.0:
     dependencies:
       picomatch: 4.0.7
       semver: 7.8.6
       tslib: 2.9.1
 
-  pnpm-dedup@3.1.1:
+  pnpm-dedup@4.0.0:
     dependencies:
       ci-info: 4.5.0
-      pm-dedup-core: 3.0.1
+      pm-dedup-core: 4.0.0
       semver: 7.8.6
       tslib: 2.9.1
       yaml: 2.9.1
