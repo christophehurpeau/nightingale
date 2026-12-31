@@ -21,8 +21,8 @@ importers:
         specifier: 31.4.0
         version: 31.4.0
       '@reviewtools/cli':
-        specifier: 0.4.0
-        version: 0.4.0(@typescript/typescript6@6.0.2)
+        specifier: 0.4.1
+        version: 0.4.1(@typescript/typescript6@6.0.2)
       '@rspress/core':
         specifier: 2.2.1
         version: 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -1541,8 +1541,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@reviewtools/cli@0.4.0':
-    resolution: {integrity: sha512-aPr9FhLh5EApI/59Z1a1snlZKxxZJ6nBhIDkLzymPBHLQda7ZcFyghUFwZPASnA5xgMReE6abEupiUIQEw9guA==}
+  '@reviewtools/cli@0.4.1':
+    resolution: {integrity: sha512-ZZHifgk2tngF0rFRnHHlSRfitlWKqWf5X07mvTxsoloUK3Fmc4glIXqhMdZOXowPrPSGL187Gv+JVogYgW7FeQ==}
     engines: {node: '>=24.6.0'}
     hasBin: true
     peerDependencies:
@@ -5669,7 +5669,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@reviewtools/cli@0.4.0(@typescript/typescript6@6.0.2)':
+  '@reviewtools/cli@0.4.1(@typescript/typescript6@6.0.2)':
     dependencies:
       '@reviewtools/shared': 0.4.0
       playwright: 1.66.1
