@@ -4,6 +4,7 @@ allowBuilds:
 minimumReleaseAge: 3600
 minimumReleaseAgeExclude:
   - "@pob/*"
+  - pob
   - pob-dependencies
   - check-package-dependencies
   - pnpm-dedup
