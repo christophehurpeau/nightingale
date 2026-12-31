@@ -18,8 +18,8 @@ importers:
         specifier: 13.0.0
         version: 13.0.0(@typescript/typescript6@6.0.2)
       '@pob/root':
-        specifier: 31.2.0
-        version: 31.2.0
+        specifier: 31.3.0
+        version: 31.3.0
       '@reviewtools/cli':
         specifier: 0.3.0
         version: 0.3.0(@typescript/typescript6@6.0.2)
@@ -1472,8 +1472,8 @@ packages:
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
-  '@pob/root@31.2.0':
-    resolution: {integrity: sha512-mY56nDQ9Q3/lPu2iTVgsR94Cp1SxRuZZ3W1iL+K8+Y3t0a1q5EU2aEghTBMWlX1Llv99HLERTUGnaTMWDlsCUw==}
+  '@pob/root@31.3.0':
+    resolution: {integrity: sha512-XXi+DboKvmhUOx8FIiW0hVkJKtXeNA1QT+7QnEwr/8oQEecm07g7RrBo+cMVJ+qAMQdyL1tjSBC44rMlLk54KQ==}
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
@@ -4070,8 +4070,8 @@ packages:
     engines: {node: ^24.24.0 || >=26.15.0}
     hasBin: true
 
-  pob-dependencies@31.1.0:
-    resolution: {integrity: sha512-XTp6AnuY4+jqwOM8lDTssjxxsY05Brv/skdkCL0j98zV91eKdd6eLnB+6skJh4g8n3p+hLfDNgAOoonm9oACUQ==}
+  pob-dependencies@31.2.0:
+    resolution: {integrity: sha512-VobpN++GZlIYhuw+7koKfpmsiXNNVx5lR4mQY3bI6a6/4YT0eKScs56pB7+USvWKiWZjuryRF+vNbPolEsXcUw==}
     engines: {node: ^24.24.0 || >=26.15.0}
 
   postcss-value-parser@4.2.0:
@@ -5571,7 +5571,7 @@ snapshots:
     dependencies:
       rollup: 5.2.1
 
-  '@pob/root@31.2.0':
+  '@pob/root@31.3.0':
     dependencies:
       '@commitlint/format': 21.3.0
       '@commitlint/lint': 21.3.0
@@ -5586,7 +5586,7 @@ snapshots:
       oxlint: 1.99.0(oxlint-tsgolint@7.1.2000)
       oxlint-tsgolint: 7.1.2000
       picomatch: 4.0.7
-      pob-dependencies: 31.1.0
+      pob-dependencies: 31.2.0
       semver: 7.8.6
       unbash: 6.0.6
     transitivePeerDependencies:
@@ -8576,7 +8576,7 @@ snapshots:
       tslib: 2.9.1
       yaml: 2.9.1
 
-  pob-dependencies@31.1.0: {}
+  pob-dependencies@31.2.0: {}
 
   postcss-value-parser@4.2.0: {}
 
