@@ -73,7 +73,7 @@ jobs:
           "packages/nightingale-unit-testing/dist/definitions/index.d.ts"
 
       - name: Generate Test Coverage
-        run: pnpm run test:coverage:generate --coverage.reporter=lcovonly '--coverage.include=packages/*/src/**/*.{js,jsx,ts,tsx}' '--coverage.exclude=**/*.stories.*'
+        run: pnpm run test:coverage:generate --coverage.reporter=lcovonly --coverage.reportsDirectory=coverage '--coverage.include=packages/*/src/**/*.{js,jsx,ts,tsx}' '--coverage.exclude=**/*.stories.*'
         env:
           CI: true
 

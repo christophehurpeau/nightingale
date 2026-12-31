@@ -14,6 +14,9 @@ permissions:
 
 jobs:
   run-format:
+    # PUSH_DEPLOY_KEY pushes trigger workflows: never run on the commit below,
+    # an output that differs at each run would loop
+    if: github.event.head_commit.author.name != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
