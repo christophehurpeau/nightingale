@@ -21,8 +21,8 @@ importers:
         specifier: 31.3.0
         version: 31.3.0
       '@reviewtools/cli':
-        specifier: 0.3.0
-        version: 0.3.0(@typescript/typescript6@6.0.2)
+        specifier: 0.4.0
+        version: 0.4.0(@typescript/typescript6@6.0.2)
       '@rspress/core':
         specifier: 2.2.1
         version: 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -1541,8 +1541,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@reviewtools/cli@0.3.0':
-    resolution: {integrity: sha512-DbtQYlIGoio94RWM3jWDbmcx8qamd1TkGCirvLpWEcnXRud3xgZH9Gq3OkIE0ZRXuf8zXroGb0pgcADIjW0BYQ==}
+  '@reviewtools/cli@0.4.0':
+    resolution: {integrity: sha512-aPr9FhLh5EApI/59Z1a1snlZKxxZJ6nBhIDkLzymPBHLQda7ZcFyghUFwZPASnA5xgMReE6abEupiUIQEw9guA==}
     engines: {node: '>=24.6.0'}
     hasBin: true
     peerDependencies:
@@ -1551,8 +1551,8 @@ packages:
       typescript:
         optional: true
 
-  '@reviewtools/shared@0.3.0':
-    resolution: {integrity: sha512-+NuL4Ay+F7NqSZzthYtexm3xXkQ+nY4WdZCzT37SuskXwmtoy46o369kf8IEX9gP18vy5fC/T9r35NP4DzQw3g==}
+  '@reviewtools/shared@0.4.0':
+    resolution: {integrity: sha512-C8G+t3ndhz0WaG9BvUdIHEgmZ25kGcxysv8trZ+0zm4xri6MQjvnIkEwhdSWQ9202gD51yPgu1/TX9KHT2kxKA==}
     engines: {node: '>=24.6.0'}
 
   '@rolldown/binding-android-arm-eabi@1.6.0':
@@ -5669,14 +5669,14 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@reviewtools/cli@0.3.0(@typescript/typescript6@6.0.2)':
+  '@reviewtools/cli@0.4.0(@typescript/typescript6@6.0.2)':
     dependencies:
-      '@reviewtools/shared': 0.3.0
+      '@reviewtools/shared': 0.4.0
       playwright: 1.66.1
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@reviewtools/shared@0.3.0': {}
+  '@reviewtools/shared@0.4.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.6.0':
     optional: true
