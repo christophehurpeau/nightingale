@@ -61,7 +61,6 @@ jobs:
         env:
           YARN_ENABLE_IMMUTABLE_INSTALLS: false
 
-      # not an isolation: it only keeps the key off the disk while dependencies run
       - name: Push
         if: steps.git-check-modified.outputs.modified == 'true'
         env:
